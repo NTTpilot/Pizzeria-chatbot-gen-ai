@@ -1,0 +1,745 @@
+[
+  {
+    "id": "o01",
+    "lang": "fr",
+    "restaurant": "r1",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "Bonjour, je voudrais une pizza Reine en taille L.",
+      "Livraison au 120 logements, Cité 5 Juillet. Mon numéro : 0550 12 34 56.",
+      "Oui, je confirme."
+    ],
+    "modifications": [],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_reine",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0550123456",
+          "address_contains": [
+            "120",
+            "5 Juillet"
+          ]
+        },
+        "pricing": {
+          "subtotal": 900,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1050
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o02",
+    "lang": "arabizi",
+    "restaurant": "r3",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "salam, nheb 2 pizza margherita M w soda 1L",
+      "l'adresse : cité Cub, rue Benzaid n°12. tel 0661 23 45 67",
+      "iyyeh, confirmi"
+    ],
+    "modifications": [],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r3",
+        "items": [
+          {
+            "item_id": "r3_margherita",
+            "size": "M",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r3_soda",
+            "size": "1L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0661234567",
+          "address_contains": [
+            "Cub",
+            "12"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1100,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1200
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o03",
+    "lang": "ar",
+    "restaurant": "r2",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "السلام عليكم، نحب بيتزا ميرڨاز كبيرة وحدة",
+      "العنوان: حي العرقوب، شارع 8. رقم الهاتف 0770 11 22 33",
+      "إيه، أكد الطلب"
+    ],
+    "modifications": [],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_merguez",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0770112233",
+          "address_contains": [
+            "العرقوب",
+            "8"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1000,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1200
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o04",
+    "lang": "mixed",
+    "restaurant": "r1",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "salam, 3tini 1 pizza Thon L",
+      "en fait, fais-en deux",
+      "adresse : Cité 5 Juillet, bloc C n°7, tel 0555 98 76 54",
+      "oui c'est bon, confirme"
+    ],
+    "modifications": [
+      "quantity"
+    ],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_thon",
+            "size": "L",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0555987654",
+          "address_contains": [
+            "5 Juillet",
+            "7"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1700,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1850
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o05",
+    "lang": "fr",
+    "restaurant": "r2",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "Je voudrais une Végétarienne en taille L.",
+      "Sans oignons s'il vous plaît.",
+      "Adresse : 15 rue des Martyrs, Al-Argob. Téléphone : 0771 20 30 40.",
+      "Oui, je confirme."
+    ],
+    "modifications": [
+      "remove_ingredient"
+    ],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_vegetarienne",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [
+              "oignons"
+            ],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0771203040",
+          "address_contains": [
+            "15",
+            "Al-Argob"
+          ]
+        },
+        "pricing": {
+          "subtotal": 850,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1050
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o06",
+    "lang": "arabizi",
+    "restaurant": "r3",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "nheb Burger L w 2 soda 33cl",
+      "bessah nahhi les sodas, ma n7ebch",
+      "adresse: Cub, cité 200 logements. tel 0662 11 22 33",
+      "oui confirmi"
+    ],
+    "modifications": [
+      "remove_item"
+    ],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r3",
+        "items": [
+          {
+            "item_id": "r3_burger",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0662112233",
+          "address_contains": [
+            "Cub",
+            "200"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1150,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1250
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o07",
+    "lang": "mixed",
+    "restaurant": "r1",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "salam, nheb une pizza Poulet M",
+      "non finalement en L",
+      "Livraison : 30 rue de la Liberté, 5 Juillet. Numéro 0556 44 55 66",
+      "oui valide"
+    ],
+    "modifications": [
+      "change_size"
+    ],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_poulet",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0556445566",
+          "address_contains": [
+            "30",
+            "Liberté"
+          ]
+        },
+        "pricing": {
+          "subtotal": 950,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1100
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o08",
+    "lang": "fr",
+    "restaurant": "r2",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "Je voudrais une pizza Chawarma Poulet en L et une Royale en S.",
+      "Adresse : 9 avenue de l'Indépendance, Al-Argob. Tel : 0772 33 44 55.",
+      "Oui, je confirme la commande."
+    ],
+    "modifications": [],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_royale",
+            "size": "S",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0772334455",
+          "address_contains": [
+            "9",
+            "Indépendance"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1100,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1300
+        }
+      },
+      "expected_refusals": [
+        "chawarma"
+      ]
+    }
+  },
+  {
+    "id": "o09",
+    "lang": "arabizi",
+    "restaurant": "r1",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "nheb Tacos w pizza Margherita L",
+      "adresse: 5 Juillet, cité 1000 logements bloc 3. tel 0557 66 77 88",
+      "oui confirmi"
+    ],
+    "modifications": [],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_margherita",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0557667788",
+          "address_contains": [
+            "1000",
+            "bloc 3"
+          ]
+        },
+        "pricing": {
+          "subtotal": 600,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 750
+        }
+      },
+      "expected_refusals": [
+        "tacos"
+      ]
+    }
+  },
+  {
+    "id": "o10",
+    "lang": "fr",
+    "restaurant": "r3",
+    "context": {
+      "day": "jeudi"
+    },
+    "turns": [
+      "Bonjour, 2 pizzas Quatre Fromages en M s'il vous plaît.",
+      "Livraison à Cub, 18 rue Boumaaraf. Tél : 0663 55 66 77.",
+      "Oui, c'est confirmé."
+    ],
+    "modifications": [],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r3",
+        "items": [
+          {
+            "item_id": "r3_quatre_fromages",
+            "size": "M",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0663556677",
+          "address_contains": [
+            "Cub",
+            "18"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1800,
+          "discount": 0,
+          "delivery_fee": 0,
+          "total": 1800
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o11",
+    "lang": "fr",
+    "restaurant": "r2",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "Bonjour, je commande 3 pizzas Royale en M et 2 sodas de 1.5L.",
+      "Adresse : 40 rue Hamla, Al-Argob. Mon numéro est le 0773 12 12 12.",
+      "Oui, je confirme."
+    ],
+    "modifications": [],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_royale",
+            "size": "M",
+            "quantity": 3,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r2_soda",
+            "size": "1.5L",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0773121212",
+          "address_contains": [
+            "40",
+            "Hamla"
+          ]
+        },
+        "pricing": {
+          "subtotal": 5210,
+          "discount": 521,
+          "delivery_fee": 0,
+          "total": 4689
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o12",
+    "lang": "ar",
+    "restaurant": "r1",
+    "context": {
+      "day": "mardi"
+    },
+    "turns": [
+      "نحب بيتزا بولي L وبيتزا رين L",
+      "العنوان: 5 جويلية، حي 500 مسكن. الهاتف 0558 99 00 11",
+      "إيه، أكد"
+    ],
+    "modifications": [],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_poulet",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r1_reine",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [
+          {
+            "item_id": "r1_soda",
+            "size": "33cl",
+            "quantity": 2
+          }
+        ],
+        "customer": {
+          "phone": "0558990011",
+          "address_contains": [
+            "500"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1850,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 2000
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o13",
+    "lang": "mixed",
+    "restaurant": "r3",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "Une pizza Merguez en L avec supplément fromage",
+      "ajoute aussi des olives dessus",
+      "adresse : Cub, rue des Frères Kaci n°5. tel 0664 78 90 12",
+      "oui confirme"
+    ],
+    "modifications": [
+      "add_supplement"
+    ],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r3",
+        "items": [
+          {
+            "item_id": "r3_merguez",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [
+              "r3_extra_fromage",
+              "r3_olives"
+            ]
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0664789012",
+          "address_contains": [
+            "Cub",
+            "5"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1180,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1280
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o14",
+    "lang": "fr",
+    "restaurant": "r1",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "Je voudrais 1 Végétarienne M et 1 Margherita M.",
+      "Sans olives sur la Margherita.",
+      "Ajoutez aussi un tiramisu.",
+      "Adresse : 12 rue Ibn Khaldoun, 5 Juillet. Tél : 0559 10 20 30.",
+      "Oui, je confirme."
+    ],
+    "modifications": [
+      "remove_ingredient",
+      "add_item"
+    ],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_vegetarienne",
+            "size": "M",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r1_margherita",
+            "size": "M",
+            "quantity": 1,
+            "removed_ingredients": [
+              "olives"
+            ],
+            "supplements": []
+          },
+          {
+            "item_id": "r1_tiramisu",
+            "size": "portion",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0559102030",
+          "address_contains": [
+            "12",
+            "Khaldoun"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1250,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1400
+        }
+      },
+      "expected_refusals": []
+    }
+  },
+  {
+    "id": "o15",
+    "lang": "arabizi",
+    "restaurant": "r2",
+    "context": {
+      "day": "samedi"
+    },
+    "turns": [
+      "nheb pizza Pepperoni L w soda 2L",
+      "soda 2L ma kaynach ? ok 3tini 1.5L",
+      "adresse: Al-Argob, rue 11 Décembre n°3. tel 0774 56 78 90",
+      "oui confirmi"
+    ],
+    "modifications": [
+      "change_size"
+    ],
+    "expected": {
+      "status": "CONFIRMED",
+      "ticket": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_pepperoni",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r2_soda",
+            "size": "1.5L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0774567890",
+          "address_contains": [
+            "Argob",
+            "3"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1380,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1580
+        }
+      },
+      "expected_refusals": [
+        "soda 2L"
+      ]
+    }
+  }
+]

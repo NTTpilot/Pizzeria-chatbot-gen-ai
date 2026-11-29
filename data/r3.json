@@ -1,0 +1,529 @@
+{
+  "id": "r3",
+  "name": "Pizza Chélia",
+  "neighborhood": "Cub",
+  "address": "Quartier Cub, Batna",
+  "currency": "DA",
+  "hours": {
+    "days": "tous les jours",
+    "open": "10:00",
+    "close": "22:00"
+  },
+  "delivery": {
+    "zone": "toute la ville de Batna",
+    "fee": 100,
+    "free_above": null,
+    "min_order": 400,
+    "estimated_minutes": "30-45"
+  },
+  "payment": [
+    "espèces à la livraison",
+    "BaridiMob"
+  ],
+  "promotions": [
+    {
+      "id": "r3_jeudi_livraison",
+      "days": [
+        "jeudi"
+      ],
+      "description": "Le jeudi : livraison gratuite, sans minimum d'achat."
+    }
+  ],
+  "size_info": {
+    "S": "20 cm",
+    "M": "30 cm",
+    "L": "40 cm"
+  },
+  "menu": [
+    {
+      "id": "r3_margherita",
+      "name": "Margherita",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "origan",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 300,
+        "M": 450,
+        "L": 650
+      }
+    },
+    {
+      "id": "r3_vegetarienne",
+      "name": "Végétarienne",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "poivrons",
+        "champignons",
+        "oignons",
+        "olives",
+        "maïs"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 400,
+        "M": 600,
+        "L": 800
+      }
+    },
+    {
+      "id": "r3_thon",
+      "name": "Thon",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "thon",
+        "oignons",
+        "olives"
+      ],
+      "allergens": [
+        "fish",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 450,
+        "M": 700,
+        "L": 900
+      }
+    },
+    {
+      "id": "r3_reine",
+      "name": "Reine",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "jambon de dinde",
+        "champignons",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 450,
+        "M": 700,
+        "L": 950
+      }
+    },
+    {
+      "id": "r3_merguez",
+      "name": "Merguez",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "merguez",
+        "poivrons",
+        "oignons",
+        "harissa"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 450,
+        "M": 700,
+        "L": 950
+      }
+    },
+    {
+      "id": "r3_poulet",
+      "name": "Poulet",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "poulet",
+        "champignons",
+        "crème fraîche"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 550,
+        "M": 750,
+        "L": 1000
+      }
+    },
+    {
+      "id": "r3_pepperoni",
+      "name": "Pepperoni",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "pepperoni de boeuf",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 600,
+        "M": 800,
+        "L": 1050
+      }
+    },
+    {
+      "id": "r3_quatre_fromages",
+      "name": "Quatre Fromages",
+      "category": "pizza",
+      "ingredients": [
+        "crème fraîche",
+        "mozzarella",
+        "emmental",
+        "chèvre",
+        "bleu"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 650,
+        "M": 900,
+        "L": 1150
+      }
+    },
+    {
+      "id": "r3_barbecue",
+      "name": "Poulet Barbecue",
+      "category": "pizza",
+      "ingredients": [
+        "sauce barbecue",
+        "mozzarella",
+        "poulet",
+        "oignons",
+        "poivrons"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 650,
+        "M": 900,
+        "L": 1150
+      }
+    },
+    {
+      "id": "r3_fruits_de_mer",
+      "name": "Fruits de Mer",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "crevettes",
+        "calamars",
+        "moules",
+        "ail",
+        "persil"
+      ],
+      "allergens": [
+        "crustaceans",
+        "gluten",
+        "milk",
+        "molluscs"
+      ],
+      "prices": {
+        "S": 750,
+        "M": 1050,
+        "L": 1350
+      }
+    },
+    {
+      "id": "r3_royale",
+      "name": "Royale",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "emmental",
+        "viande hachée",
+        "poulet",
+        "merguez",
+        "champignons",
+        "poivrons",
+        "olives",
+        "oeuf"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 1050,
+        "M": 1450,
+        "L": 1900
+      }
+    },
+    {
+      "id": "r3_napolitaine",
+      "name": "Napolitaine",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "anchois",
+        "câpres",
+        "olives"
+      ],
+      "allergens": [
+        "fish",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 350,
+        "M": 550,
+        "L": 750
+      }
+    },
+    {
+      "id": "r3_burger",
+      "name": "Burger",
+      "category": "pizza",
+      "ingredients": [
+        "sauce burger",
+        "mozzarella",
+        "steak haché",
+        "cheddar",
+        "oignons",
+        "cornichons"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 650,
+        "M": 900,
+        "L": 1150
+      }
+    },
+    {
+      "id": "r3_soda",
+      "name": "Soda (Coca-Cola, Fanta ou Sprite)",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "33cl": 100,
+        "1L": 200,
+        "1.5L": 250
+      }
+    },
+    {
+      "id": "r3_selecto",
+      "name": "Hamoud Boualem Selecto",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "33cl": 100,
+        "1L": 180
+      }
+    },
+    {
+      "id": "r3_eau",
+      "name": "Eau minérale",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "50cl": 50,
+        "1.5L": 80
+      }
+    },
+    {
+      "id": "r3_jus",
+      "name": "Jus de fruits Rouiba",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "25cl": 100,
+        "1L": 250
+      }
+    },
+    {
+      "id": "r3_brownie",
+      "name": "Brownie chocolat",
+      "category": "dessert",
+      "ingredients": [
+        "chocolat",
+        "beurre",
+        "oeuf",
+        "farine",
+        "noix"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk",
+        "nuts"
+      ],
+      "prices": {
+        "portion": 250
+      }
+    },
+    {
+      "id": "r3_makroud",
+      "name": "Makroud (3 pièces)",
+      "category": "dessert",
+      "ingredients": [
+        "semoule",
+        "dattes",
+        "miel"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "prices": {
+        "portion": 200
+      }
+    },
+    {
+      "id": "r3_frites",
+      "name": "Frites",
+      "category": "accompagnement",
+      "ingredients": [
+        "pommes de terre",
+        "huile"
+      ],
+      "allergens": [],
+      "prices": {
+        "portion": 150
+      }
+    },
+    {
+      "id": "r3_pain_ail",
+      "name": "Pain à l'ail (4 pièces)",
+      "category": "accompagnement",
+      "ingredients": [
+        "pain",
+        "ail",
+        "beurre",
+        "persil"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "portion": 200
+      }
+    }
+  ],
+  "supplements": [
+    {
+      "id": "r3_extra_fromage",
+      "name": "Supplément fromage",
+      "prices": {
+        "S": 80,
+        "M": 110,
+        "L": 160
+      }
+    },
+    {
+      "id": "r3_champignons",
+      "name": "Supplément champignons",
+      "prices": {
+        "S": 50,
+        "M": 70,
+        "L": 110
+      }
+    },
+    {
+      "id": "r3_olives",
+      "name": "Supplément olives",
+      "prices": {
+        "S": 40,
+        "M": 50,
+        "L": 70
+      }
+    },
+    {
+      "id": "r3_viande",
+      "name": "Supplément viande (poulet, merguez ou kefta)",
+      "prices": {
+        "S": 110,
+        "M": 160,
+        "L": 210
+      }
+    },
+    {
+      "id": "r3_oeuf",
+      "name": "Supplément oeuf",
+      "prices": {
+        "S": 40,
+        "M": 50,
+        "L": 60
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quels sont vos horaires d'ouverture ?",
+      "a": "Pizza Chélia est ouvert tous les jours de 10:00 - 22:00."
+    },
+    {
+      "q": "Livrez-vous dans tout Batna ?",
+      "a": "Oui, Pizza Chélia livre partout dans la ville de Batna. Temps de livraison estimé : 30 à 45 minutes."
+    },
+    {
+      "q": "Combien coûte la livraison ?",
+      "a": "Les frais de livraison sont de 100 DA. Pas de seuil de livraison gratuite."
+    },
+    {
+      "q": "Y a-t-il une commande minimum ?",
+      "a": "Oui, la commande minimum est de 400 DA (hors frais de livraison), sauf le jeudi où la livraison est gratuite sans minimum."
+    },
+    {
+      "q": "Quels sont les moyens de paiement ?",
+      "a": "Paiement accepté : espèces à la livraison, BaridiMob."
+    },
+    {
+      "q": "Quelles sont les tailles de pizza ?",
+      "a": "S (petite, 20 cm), M (moyenne, 30 cm) et L (grande, 40 cm). Les boissons et desserts ont leurs propres formats indiqués dans le menu."
+    },
+    {
+      "q": "Y a-t-il des promotions ?",
+      "a": "Le jeudi : livraison gratuite, sans minimum d'achat."
+    },
+    {
+      "q": "Comment connaître les allergènes ?",
+      "a": "Les allergènes de chaque plat sont indiqués dans le menu. Toutes nos pizzas contiennent du gluten (pâte) ; la plupart contiennent du lait (fromage). Pour une allergie sévère, merci de le signaler à la commande."
+    },
+    {
+      "q": "Puis-je modifier ou annuler ma commande ?",
+      "a": "Oui, tant que la commande n'est pas partie en livraison. Il suffit de nous contacter avec votre numéro de téléphone."
+    },
+    {
+      "q": "Où se trouve le restaurant ?",
+      "a": "Pizza Chélia se trouve à Quartier Cub, Batna (quartier Cub)."
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "id": "r1",
+  "name": "Pizza Timgad",
+  "neighborhood": "5th of July",
+  "address": "Cité 5 Juillet, Batna",
+  "currency": "DA",
+  "hours": {
+    "days": "tous les jours",
+    "open": "08:00",
+    "close": "21:00"
+  },
+  "delivery": {
+    "zone": "toute la ville de Batna",
+    "fee": 150,
+    "free_above": 2500,
+    "min_order": 500,
+    "estimated_minutes": "30-45"
+  },
+  "payment": [
+    "espèces à la livraison"
+  ],
+  "promotions": [
+    {
+      "id": "r1_mardi_boisson",
+      "days": [
+        "mardi"
+      ],
+      "description": "Le mardi : une boisson Soda 33cl offerte pour chaque pizza Large commandée."
+    }
+  ],
+  "size_info": {
+    "S": "20 cm",
+    "M": "30 cm",
+    "L": "40 cm"
+  },
+  "menu": [
+    {
+      "id": "r1_margherita",
+      "name": "Margherita",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "origan",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 300,
+        "M": 450,
+        "L": 600
+      }
+    },
+    {
+      "id": "r1_vegetarienne",
+      "name": "Végétarienne",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "poivrons",
+        "champignons",
+        "oignons",
+        "olives",
+        "maïs"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 400,
+        "M": 550,
+        "L": 750
+      }
+    },
+    {
+      "id": "r1_thon",
+      "name": "Thon",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "thon",
+        "oignons",
+        "olives"
+      ],
+      "allergens": [
+        "fish",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 450,
+        "M": 650,
+        "L": 850
+      }
+    },
+    {
+      "id": "r1_reine",
+      "name": "Reine",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "jambon de dinde",
+        "champignons",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 450,
+        "M": 650,
+        "L": 900
+      }
+    },
+    {
+      "id": "r1_merguez",
+      "name": "Merguez",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "merguez",
+        "poivrons",
+        "oignons",
+        "harissa"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 450,
+        "M": 650,
+        "L": 900
+      }
+    },
+    {
+      "id": "r1_poulet",
+      "name": "Poulet",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "poulet",
+        "champignons",
+        "crème fraîche"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 500,
+        "M": 700,
+        "L": 950
+      }
+    },
+    {
+      "id": "r1_pepperoni",
+      "name": "Pepperoni",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "pepperoni de boeuf",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 550,
+        "M": 750,
+        "L": 1000
+      }
+    },
+    {
+      "id": "r1_quatre_fromages",
+      "name": "Quatre Fromages",
+      "category": "pizza",
+      "ingredients": [
+        "crème fraîche",
+        "mozzarella",
+        "emmental",
+        "chèvre",
+        "bleu"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 600,
+        "M": 850,
+        "L": 1100
+      }
+    },
+    {
+      "id": "r1_barbecue",
+      "name": "Poulet Barbecue",
+      "category": "pizza",
+      "ingredients": [
+        "sauce barbecue",
+        "mozzarella",
+        "poulet",
+        "oignons",
+        "poivrons"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 600,
+        "M": 850,
+        "L": 1100
+      }
+    },
+    {
+      "id": "r1_fruits_de_mer",
+      "name": "Fruits de Mer",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "crevettes",
+        "calamars",
+        "moules",
+        "ail",
+        "persil"
+      ],
+      "allergens": [
+        "crustaceans",
+        "gluten",
+        "milk",
+        "molluscs"
+      ],
+      "prices": {
+        "S": 700,
+        "M": 1000,
+        "L": 1300
+      }
+    },
+    {
+      "id": "r1_royale",
+      "name": "Royale",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "emmental",
+        "viande hachée",
+        "poulet",
+        "merguez",
+        "champignons",
+        "poivrons",
+        "olives",
+        "oeuf"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 1000,
+        "M": 1400,
+        "L": 1800
+      }
+    },
+    {
+      "id": "r1_chakchouka",
+      "name": "Chakchouka",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "poivrons",
+        "oignons",
+        "oeuf",
+        "harissa"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 400,
+        "M": 550,
+        "L": 750
+      }
+    },
+    {
+      "id": "r1_chawarma",
+      "name": "Chawarma Poulet",
+      "category": "pizza",
+      "ingredients": [
+        "sauce blanche",
+        "mozzarella",
+        "chawarma de poulet",
+        "oignons",
+        "cornichons",
+        "frites"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 550,
+        "M": 800,
+        "L": 1050
+      }
+    },
+    {
+      "id": "r1_soda",
+      "name": "Soda (Coca-Cola, Fanta ou Sprite)",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "33cl": 100,
+        "1L": 200,
+        "1.5L": 250
+      }
+    },
+    {
+      "id": "r1_selecto",
+      "name": "Hamoud Boualem Selecto",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "33cl": 100,
+        "1L": 180
+      }
+    },
+    {
+      "id": "r1_eau",
+      "name": "Eau minérale",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "50cl": 50,
+        "1.5L": 80
+      }
+    },
+    {
+      "id": "r1_jus",
+      "name": "Jus de fruits Rouiba",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "25cl": 100,
+        "1L": 250
+      }
+    },
+    {
+      "id": "r1_tiramisu",
+      "name": "Tiramisu",
+      "category": "dessert",
+      "ingredients": [
+        "mascarpone",
+        "biscuit",
+        "café",
+        "oeuf"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "portion": 250
+      }
+    },
+    {
+      "id": "r1_makroud",
+      "name": "Makroud (3 pièces)",
+      "category": "dessert",
+      "ingredients": [
+        "semoule",
+        "dattes",
+        "miel"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "prices": {
+        "portion": 200
+      }
+    },
+    {
+      "id": "r1_frites",
+      "name": "Frites",
+      "category": "accompagnement",
+      "ingredients": [
+        "pommes de terre",
+        "huile"
+      ],
+      "allergens": [],
+      "prices": {
+        "portion": 150
+      }
+    },
+    {
+      "id": "r1_pain_ail",
+      "name": "Pain à l'ail (4 pièces)",
+      "category": "accompagnement",
+      "ingredients": [
+        "pain",
+        "ail",
+        "beurre",
+        "persil"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "portion": 200
+      }
+    }
+  ],
+  "supplements": [
+    {
+      "id": "r1_extra_fromage",
+      "name": "Supplément fromage",
+      "prices": {
+        "S": 80,
+        "M": 100,
+        "L": 150
+      }
+    },
+    {
+      "id": "r1_champignons",
+      "name": "Supplément champignons",
+      "prices": {
+        "S": 50,
+        "M": 70,
+        "L": 100
+      }
+    },
+    {
+      "id": "r1_olives",
+      "name": "Supplément olives",
+      "prices": {
+        "S": 40,
+        "M": 50,
+        "L": 70
+      }
+    },
+    {
+      "id": "r1_viande",
+      "name": "Supplément viande (poulet, merguez ou kefta)",
+      "prices": {
+        "S": 100,
+        "M": 150,
+        "L": 200
+      }
+    },
+    {
+      "id": "r1_oeuf",
+      "name": "Supplément oeuf",
+      "prices": {
+        "S": 40,
+        "M": 50,
+        "L": 60
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quels sont vos horaires d'ouverture ?",
+      "a": "Pizza Timgad est ouvert tous les jours de 08:00 - 21:00."
+    },
+    {
+      "q": "Livrez-vous dans tout Batna ?",
+      "a": "Oui, Pizza Timgad livre partout dans la ville de Batna. Temps de livraison estimé : 30 à 45 minutes."
+    },
+    {
+      "q": "Combien coûte la livraison ?",
+      "a": "Les frais de livraison sont de 150 DA. Livraison offerte dès 2500 DA d'achat."
+    },
+    {
+      "q": "Y a-t-il une commande minimum ?",
+      "a": "Oui, la commande minimum pour une livraison est de 500 DA (hors frais de livraison)."
+    },
+    {
+      "q": "Quels sont les moyens de paiement ?",
+      "a": "Paiement accepté : espèces à la livraison."
+    },
+    {
+      "q": "Quelles sont les tailles de pizza ?",
+      "a": "S (petite, 20 cm), M (moyenne, 30 cm) et L (grande, 40 cm). Les boissons et desserts ont leurs propres formats indiqués dans le menu."
+    },
+    {
+      "q": "Y a-t-il des promotions ?",
+      "a": "Le mardi : une boisson Soda 33cl offerte pour chaque pizza Large commandée."
+    },
+    {
+      "q": "Comment connaître les allergènes ?",
+      "a": "Les allergènes de chaque plat sont indiqués dans le menu. Toutes nos pizzas contiennent du gluten (pâte) ; la plupart contiennent du lait (fromage). Pour une allergie sévère, merci de le signaler à la commande."
+    },
+    {
+      "q": "Puis-je modifier ou annuler ma commande ?",
+      "a": "Oui, tant que la commande n'est pas partie en livraison. Il suffit de nous contacter avec votre numéro de téléphone."
+    },
+    {
+      "q": "Où se trouve le restaurant ?",
+      "a": "Pizza Timgad se trouve à Cité 5 Juillet, Batna (quartier 5th of July)."
+    }
+  ]
+}

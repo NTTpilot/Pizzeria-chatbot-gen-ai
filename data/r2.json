@@ -1,0 +1,523 @@
+{
+  "id": "r2",
+  "name": "Le Four d'Or",
+  "neighborhood": "Al-Argob",
+  "address": "Quartier Al-Argob, Batna",
+  "currency": "DA",
+  "hours": {
+    "days": "tous les jours",
+    "open": "09:00",
+    "close": "22:00"
+  },
+  "delivery": {
+    "zone": "toute la ville de Batna",
+    "fee": 200,
+    "free_above": 3000,
+    "min_order": 700,
+    "estimated_minutes": "30-45"
+  },
+  "payment": [
+    "espèces à la livraison",
+    "carte Edahabia (au restaurant uniquement)"
+  ],
+  "promotions": [
+    {
+      "id": "r2_remise_10",
+      "days": [
+        "tous les jours"
+      ],
+      "description": "10% de remise sur le sous-total pour toute commande d'au moins 3000 DA (hors frais de livraison)."
+    }
+  ],
+  "size_info": {
+    "S": "20 cm",
+    "M": "30 cm",
+    "L": "40 cm"
+  },
+  "menu": [
+    {
+      "id": "r2_margherita",
+      "name": "Margherita",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "origan",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 350,
+        "M": 500,
+        "L": 650
+      }
+    },
+    {
+      "id": "r2_vegetarienne",
+      "name": "Végétarienne",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "poivrons",
+        "champignons",
+        "oignons",
+        "olives",
+        "maïs"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 450,
+        "M": 600,
+        "L": 850
+      }
+    },
+    {
+      "id": "r2_thon",
+      "name": "Thon",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "thon",
+        "oignons",
+        "olives"
+      ],
+      "allergens": [
+        "fish",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 500,
+        "M": 700,
+        "L": 950
+      }
+    },
+    {
+      "id": "r2_reine",
+      "name": "Reine",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "jambon de dinde",
+        "champignons",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 500,
+        "M": 700,
+        "L": 1000
+      }
+    },
+    {
+      "id": "r2_merguez",
+      "name": "Merguez",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "merguez",
+        "poivrons",
+        "oignons",
+        "harissa"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 500,
+        "M": 700,
+        "L": 1000
+      }
+    },
+    {
+      "id": "r2_poulet",
+      "name": "Poulet",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "poulet",
+        "champignons",
+        "crème fraîche"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 550,
+        "M": 750,
+        "L": 1050
+      }
+    },
+    {
+      "id": "r2_pepperoni",
+      "name": "Pepperoni",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "pepperoni de boeuf",
+        "olives"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 600,
+        "M": 850,
+        "L": 1100
+      }
+    },
+    {
+      "id": "r2_quatre_fromages",
+      "name": "Quatre Fromages",
+      "category": "pizza",
+      "ingredients": [
+        "crème fraîche",
+        "mozzarella",
+        "emmental",
+        "chèvre",
+        "bleu"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 650,
+        "M": 950,
+        "L": 1200
+      }
+    },
+    {
+      "id": "r2_barbecue",
+      "name": "Poulet Barbecue",
+      "category": "pizza",
+      "ingredients": [
+        "sauce barbecue",
+        "mozzarella",
+        "poulet",
+        "oignons",
+        "poivrons"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 650,
+        "M": 950,
+        "L": 1200
+      }
+    },
+    {
+      "id": "r2_fruits_de_mer",
+      "name": "Fruits de Mer",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "crevettes",
+        "calamars",
+        "moules",
+        "ail",
+        "persil"
+      ],
+      "allergens": [
+        "crustaceans",
+        "gluten",
+        "milk",
+        "molluscs"
+      ],
+      "prices": {
+        "S": 750,
+        "M": 1100,
+        "L": 1450
+      }
+    },
+    {
+      "id": "r2_royale",
+      "name": "Royale",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "emmental",
+        "viande hachée",
+        "poulet",
+        "merguez",
+        "champignons",
+        "poivrons",
+        "olives",
+        "oeuf"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 1100,
+        "M": 1550,
+        "L": 2000
+      }
+    },
+    {
+      "id": "r2_cordon_bleu",
+      "name": "Cordon Bleu",
+      "category": "pizza",
+      "ingredients": [
+        "crème fraîche",
+        "mozzarella",
+        "escalope de poulet panée",
+        "jambon de dinde",
+        "emmental"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 600,
+        "M": 900,
+        "L": 1150
+      }
+    },
+    {
+      "id": "r2_kefta",
+      "name": "Kefta",
+      "category": "pizza",
+      "ingredients": [
+        "sauce tomate",
+        "mozzarella",
+        "kefta",
+        "oignons",
+        "poivrons",
+        "persil"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "S": 550,
+        "M": 850,
+        "L": 1100
+      }
+    },
+    {
+      "id": "r2_soda",
+      "name": "Soda (Coca-Cola, Fanta ou Sprite)",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "33cl": 120,
+        "1L": 220,
+        "1.5L": 280
+      }
+    },
+    {
+      "id": "r2_selecto",
+      "name": "Hamoud Boualem Selecto",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "33cl": 120,
+        "1L": 200
+      }
+    },
+    {
+      "id": "r2_eau",
+      "name": "Eau minérale",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "50cl": 50,
+        "1.5L": 100
+      }
+    },
+    {
+      "id": "r2_jus",
+      "name": "Jus de fruits Rouiba",
+      "category": "boisson",
+      "ingredients": [],
+      "allergens": [],
+      "prices": {
+        "25cl": 120,
+        "1L": 280
+      }
+    },
+    {
+      "id": "r2_tiramisu",
+      "name": "Tiramisu",
+      "category": "dessert",
+      "ingredients": [
+        "mascarpone",
+        "biscuit",
+        "café",
+        "oeuf"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "prices": {
+        "portion": 300
+      }
+    },
+    {
+      "id": "r2_creme_caramel",
+      "name": "Crème caramel",
+      "category": "dessert",
+      "ingredients": [
+        "lait",
+        "oeuf",
+        "sucre",
+        "caramel"
+      ],
+      "allergens": [
+        "eggs",
+        "milk"
+      ],
+      "prices": {
+        "portion": 200
+      }
+    },
+    {
+      "id": "r2_frites",
+      "name": "Frites",
+      "category": "accompagnement",
+      "ingredients": [
+        "pommes de terre",
+        "huile"
+      ],
+      "allergens": [],
+      "prices": {
+        "portion": 180
+      }
+    },
+    {
+      "id": "r2_nuggets",
+      "name": "Nuggets de poulet (6 pièces)",
+      "category": "accompagnement",
+      "ingredients": [
+        "poulet pané"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "prices": {
+        "portion": 350
+      }
+    }
+  ],
+  "supplements": [
+    {
+      "id": "r2_extra_fromage",
+      "name": "Supplément fromage",
+      "prices": {
+        "S": 90,
+        "M": 110,
+        "L": 170
+      }
+    },
+    {
+      "id": "r2_champignons",
+      "name": "Supplément champignons",
+      "prices": {
+        "S": 60,
+        "M": 80,
+        "L": 110
+      }
+    },
+    {
+      "id": "r2_olives",
+      "name": "Supplément olives",
+      "prices": {
+        "S": 40,
+        "M": 60,
+        "L": 80
+      }
+    },
+    {
+      "id": "r2_viande",
+      "name": "Supplément viande (poulet, merguez ou kefta)",
+      "prices": {
+        "S": 110,
+        "M": 170,
+        "L": 220
+      }
+    },
+    {
+      "id": "r2_oeuf",
+      "name": "Supplément oeuf",
+      "prices": {
+        "S": 40,
+        "M": 60,
+        "L": 70
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quels sont vos horaires d'ouverture ?",
+      "a": "Le Four d'Or est ouvert tous les jours de 09:00 - 22:00."
+    },
+    {
+      "q": "Livrez-vous dans tout Batna ?",
+      "a": "Oui, Le Four d'Or livre partout dans la ville de Batna. Temps de livraison estimé : 30 à 45 minutes."
+    },
+    {
+      "q": "Combien coûte la livraison ?",
+      "a": "Les frais de livraison sont de 200 DA. Livraison offerte dès 3000 DA d'achat."
+    },
+    {
+      "q": "Y a-t-il une commande minimum ?",
+      "a": "Oui, la commande minimum pour une livraison est de 700 DA (hors frais de livraison)."
+    },
+    {
+      "q": "Quels sont les moyens de paiement ?",
+      "a": "Paiement accepté : espèces à la livraison, carte Edahabia (au restaurant uniquement)."
+    },
+    {
+      "q": "Quelles sont les tailles de pizza ?",
+      "a": "S (petite, 20 cm), M (moyenne, 30 cm) et L (grande, 40 cm). Les boissons et desserts ont leurs propres formats indiqués dans le menu."
+    },
+    {
+      "q": "Y a-t-il des promotions ?",
+      "a": "10% de remise sur le sous-total pour toute commande d'au moins 3000 DA (hors frais de livraison)."
+    },
+    {
+      "q": "Comment connaître les allergènes ?",
+      "a": "Les allergènes de chaque plat sont indiqués dans le menu. Toutes nos pizzas contiennent du gluten (pâte) ; la plupart contiennent du lait (fromage). Pour une allergie sévère, merci de le signaler à la commande."
+    },
+    {
+      "q": "Puis-je modifier ou annuler ma commande ?",
+      "a": "Oui, tant que la commande n'est pas partie en livraison. Il suffit de nous contacter avec votre numéro de téléphone."
+    },
+    {
+      "q": "Où se trouve le restaurant ?",
+      "a": "Le Four d'Or se trouve à Quartier Al-Argob, Batna (quartier Al-Argob)."
+    }
+  ]
+}

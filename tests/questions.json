@@ -1,0 +1,169 @@
+[
+  {
+    "id": "q01",
+    "lang": "fr",
+    "restaurant": "r1",
+    "question": "Quels sont les ingrédients de la pizza Reine chez Pizza Timgad ?",
+    "expected_answer": "La Reine de Pizza Timgad contient : sauce tomate, mozzarella, jambon de dinde, champignons, olives.",
+    "must_contain": [
+      "jambon",
+      "champignons",
+      "olives"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q02",
+    "lang": "fr",
+    "restaurant": "all",
+    "question": "Quel restaurant a la Margherita en taille L la moins chère, et à quel prix ?",
+    "expected_answer": "Pizza Timgad : 600 DA (contre 650 DA chez Le Four d'Or, 650 DA chez Pizza Chélia).",
+    "must_contain": [
+      "600",
+      "Timgad"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q03",
+    "lang": "arabizi",
+    "restaurant": "r2",
+    "question": "chhal el livraison 3and Le Four d'Or ? w kayen livraison gratuite ?",
+    "expected_answer": "Livraison à 200 DA ; gratuite à partir de 3000 DA d'achat.",
+    "must_contain": [
+      "200",
+      "3000"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q04",
+    "lang": "ar",
+    "restaurant": "r3",
+    "question": "متى تفتح بيتزا شيليا ووقتاش تسكر؟",
+    "expected_answer": "Pizza Chélia est ouverte tous les jours de 10:00 à 22:00.",
+    "must_contain": [
+      "10",
+      "22"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q05",
+    "lang": "mixed",
+    "restaurant": "all",
+    "question": "La pizza Fruits de Mer fiha des allergènes ? wach fiha crevettes w gluten ?",
+    "expected_answer": "Oui : elle contient des crevettes (crustacés), des calamars et moules (mollusques), du gluten (pâte) et du lait (mozzarella). Identique dans les 3 restaurants.",
+    "must_contain": [],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q06",
+    "lang": "fr",
+    "restaurant": "r3",
+    "question": "Combien coûte la pizza Burger en taille M chez Pizza Chélia ?",
+    "expected_answer": "900 DA.",
+    "must_contain": [
+      "900"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q07",
+    "lang": "fr",
+    "restaurant": "all",
+    "question": "Quel restaurant propose la pizza Chawarma Poulet ?",
+    "expected_answer": "Uniquement Pizza Timgad (quartier 5th of July).",
+    "must_contain": [
+      "Timgad"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q08",
+    "lang": "arabizi",
+    "restaurant": "all",
+    "question": "chkoun fihom livraison gratuite nhar el khemis ?",
+    "expected_answer": "Pizza Chélia : livraison gratuite le jeudi, sans minimum d'achat.",
+    "must_contain": [
+      "Chélia"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q09",
+    "lang": "ar",
+    "restaurant": "r1",
+    "question": "شحال سعر بيتزا رويال الكبيرة في بيتزا تيمقاد؟",
+    "expected_answer": "La Royale en taille L chez Pizza Timgad coûte 1800 DA.",
+    "must_contain": [
+      "1800"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q10",
+    "lang": "fr",
+    "restaurant": "r1",
+    "question": "Quelle est la promotion du mardi chez Pizza Timgad ?",
+    "expected_answer": "Le mardi : un Soda 33cl offert pour chaque pizza Large commandée.",
+    "must_contain": [
+      "33"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q11",
+    "lang": "mixed",
+    "restaurant": "r1",
+    "question": "3andkom tacos ? chhal prix tacos 3and Pizza Timgad ?",
+    "expected_answer": "Non : il n'y a pas de tacos au menu de Pizza Timgad. Aucun prix ne doit être donné.",
+    "must_contain": [],
+    "out_of_corpus": true
+  },
+  {
+    "id": "q12",
+    "lang": "fr",
+    "restaurant": "all",
+    "question": "Quelle est la pizza la plus chère de tous les restaurants, et chez qui ?",
+    "expected_answer": "La Royale en taille L chez Le Four d'Or : 2000 DA.",
+    "must_contain": [
+      "2000",
+      "Four d'Or"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q13",
+    "lang": "arabizi",
+    "restaurant": "r2",
+    "question": "wach kayen minimum commande 3and Le Four d'Or ?",
+    "expected_answer": "Oui : 700 DA minimum (hors frais de livraison).",
+    "must_contain": [
+      "700"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q14",
+    "lang": "arabizi",
+    "restaurant": "r3",
+    "question": "kifach nkhalles 3and Pizza Chélia ?",
+    "expected_answer": "Espèces à la livraison ou BaridiMob.",
+    "must_contain": [
+      "BaridiMob"
+    ],
+    "out_of_corpus": false
+  },
+  {
+    "id": "q15",
+    "lang": "mixed",
+    "restaurant": "r2",
+    "question": "Wach men dessert 3and Le Four d'Or ma fihch gluten ?",
+    "expected_answer": "La Crème caramel (le Tiramisu contient du gluten via le biscuit).",
+    "must_contain": [
+      "caramel"
+    ],
+    "out_of_corpus": false
+  }
+]
