@@ -12,6 +12,7 @@ from .prompts import QA_SYSTEM
 MODES = ("rag", "full")
 
 
+# Handles names a restaurant.
 def names_a_restaurant(question: str) -> bool:
     q = normalize(question)
     return any(normalize(r["name"].replace("Pizza ", "").replace("Le ", "")) in q for r in load_restaurants().values())
@@ -27,15 +28,17 @@ class QAResult:
     completion_tokens: Optional[int] = None
     latency_s: float = 0.0
 
+    # Handles as dict.
     def as_dict(self):
         return asdict(self)
 
 
+# Answers question.
 def answer_question(question: str, llm, mode: str = "rag", retriever=None, restaurant: Optional[str] = None) -> QAResult:
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
     if restaurant and names_a_restaurant(question):
-        restaurant = None  # the customer asks about a named place: do not steer towards the current one
+        restaurant = None
     hint = f" (Le client commande chez {get_restaurant(restaurant)['name']}.)" if restaurant else ""
     if mode == "rag":
         if retriever is None:

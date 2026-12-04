@@ -5,6 +5,7 @@ class OrderError(Exception):
     `message` is a human sentence, `details` carries useful context (e.g. valid sizes).
     """
 
+    # Initializes a new OrderError instance.
     def __init__(self, code: str, message: str, **details):
         super().__init__(f"{code}: {message}")
         self.code = code

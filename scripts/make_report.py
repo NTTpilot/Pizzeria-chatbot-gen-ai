@@ -35,6 +35,7 @@ LIMITS = [
 ]
 
 
+# Handles load.
 def load():
     path = OUT / "results.json"
     if not path.exists():
@@ -53,6 +54,7 @@ def load():
     return res
 
 
+# Handles results rows.
 def results_rows(res):
     s = (res or {}).get("summary", {})
     qa, o = s.get("qa", {}), s.get("orders")
@@ -71,6 +73,7 @@ def results_rows(res):
     return rows, orders
 
 
+# Handles verdict text.
 def verdict_text(res):
     qa = (res or {}).get("summary", {}).get("qa", {})
     if len(qa) < 2:
@@ -86,6 +89,7 @@ def verdict_text(res):
             f"latency {a['mean_latency_s']}s vs {b['mean_latency_s']}s.")
 
 
+# -> (list of 3 (title, what, cause), note)
 def failures(res):
     """-> (list of 3 (title, what, cause), note)"""
     if not res:
@@ -105,10 +109,12 @@ def failures(res):
     return found[:3], note
 
 
-def latin(text):  # the PDF's built-in font has no Arabic glyphs
+# Handles latin.
+def latin(text):
     return re.sub(r"[؀-ۿ][؀-ۿ\s،؟]*", "[Arabic] ", str(text)).replace("✅", "").replace("❌", "")
 
 
+# Handles meta line.
 def meta_line(res):
     if not res:
         return "No evaluation run yet."
@@ -117,12 +123,14 @@ def meta_line(res):
     return f"Run {m['date']}, model {m['model']} ({m['backend']}), embeddings {m['embedder']}, top-k {m['top_k']}. Graded by {graded or 'n/a'}."
 
 
+# Handles choices.
 def choices(res):
     m = res["meta"] if res else {"model": "qwen2.5:7b (default)", "embedder": "bge-m3 (default)"}
     fill = dict(model=m["model"], embedder=m["embedder"], chunks=len(build_chunks()))
     return [(a.format(**fill), b.format(**fill)) for a, b in CHOICES]
 
 
+# Handles pdf.
 def pdf(res):
     from reportlab.graphics.shapes import Drawing, Line, Polygon, Rect, String
     from reportlab.lib import colors
@@ -140,11 +148,13 @@ def pdf(res):
 
     d = Drawing(500, 150)
 
+    # Handles box.
     def box(x, y, w, label, sub, fill):
         d.add(Rect(x, y, w, 34, rx=5, ry=5, fillColor=colors.HexColor(fill), strokeColor=colors.HexColor("#555555")))
         d.add(String(x + w / 2, y + 20, label, textAnchor="middle", fontSize=8.5, fontName="Helvetica-Bold"))
         d.add(String(x + w / 2, y + 8, sub, textAnchor="middle", fontSize=7))
 
+    # Handles arrow.
     def arrow(x1, y1, x2, y2):
         import math
         d.add(Line(x1, y1, x2, y2, strokeColor=colors.HexColor("#333333")))
@@ -164,6 +174,7 @@ def pdf(res):
     arrow(280, 96, 190, 44); arrow(250, 27, 215, 27); arrow(390, 27, 360, 27); arrow(445, 44, 445, 96); arrow(110, 27, 80, 27)
     d.add(String(222, 74, "question", fontSize=7))
 
+    # Handles table.
     def table(rows, widths):
         t = Table([[p(c) for c in r] for r in rows], colWidths=widths)
         t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), .4, colors.grey), ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -187,6 +198,7 @@ def pdf(res):
     return len(pages)
 
 
+# Handles slides.
 def slides(res):
     from pptx import Presentation
     from pptx.dml.color import RGBColor
@@ -197,6 +209,7 @@ def slides(res):
     P.slide_width, P.slide_height = Inches(13.333), Inches(7.5)
     dark, accent = RGBColor(0x22, 0x22, 0x22), RGBColor(0xC0, 0x39, 0x2B)
 
+    # Handles slide.
     def slide(title, notes):
         s = P.slides.add_slide(P.slide_layouts[5])
         h = s.shapes.title
@@ -206,6 +219,7 @@ def slides(res):
         s.notes_slide.notes_text_frame.text = notes
         return s
 
+    # Handles text.
     def text(s, items, top=1.5, height=5.5, size=20):
         tf = s.shapes.add_textbox(Inches(.7), Inches(top), Inches(11.9), Inches(height)).text_frame
         tf.word_wrap = True
@@ -214,6 +228,7 @@ def slides(res):
             para.text, para.space_after = item, Pt(10)
             para.font.size, para.font.color.rgb = Pt(size), dark
 
+    # Handles table.
     def table(s, rows, top, widths, size=16):
         t = s.shapes.add_table(len(rows), len(rows[0]), Inches(.7), Inches(top), Inches(sum(widths)),
                                Inches(.45 * len(rows))).table

@@ -1,0 +1,21 @@
+
+[
+  {
+    "id": "q08",
+    "mode": "rag",
+    "what": "The assistant incorrectly stated that Pizza Chelia's Thursday free-delivery promotion required a 400 DA minimum purchase.",
+    "cause": "The retrieved FAQ context contained both the general 400 DA minimum-order condition and the Thursday exception. The model combined these facts instead of applying the explicit exception that removes the minimum on Thursdays."
+  },
+  {
+    "id": "q12",
+    "mode": "full",
+    "what": "The assistant identified Pizza Chelia's Royale at 1900 DA as the most expensive pizza, instead of Le Four d'Or's Royale at 2000 DA.",
+    "cause": "The model failed to compare the maximum prices across all three restaurant menus correctly, despite having the complete menu information in its prompt."
+  },
+  {
+    "id": "o13",
+    "mode": "orders",
+    "what": "The customer requested extra olives, but the model emitted an unsupported add_ingredient action. The action was rejected, the olives were omitted, and the incomplete order was subsequently confirmed at 1210 DA instead of 1280 DA.",
+    "cause": "The action schema does not support the emitted operation, and the application does not make the failed modification a blocking error before presenting the order recap."
+  }
+]

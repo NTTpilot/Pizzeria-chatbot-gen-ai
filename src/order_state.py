@@ -16,10 +16,11 @@ from .errors import OrderError
 from .pricing import check_day, compute_pricing, line_is_complete, line_unit_price
 from .schema import (Customer, Missing, Order, OrderItem, OrderStatus, PricingResult, Ticket)
 
-MAX_QUANTITY = 50  # typo guard ("100 pizzas")
+MAX_QUANTITY = 50
 _ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
+# Retrieves or resolves phone.
 def normalize_phone(raw: str) -> str:
     digits = re.sub(r"[\s\-\.\(\)]", "", str(raw or "").translate(_ARABIC_DIGITS))
     if digits.startswith("+213"):
@@ -28,12 +29,13 @@ def normalize_phone(raw: str) -> str:
         digits = "0" + digits[5:]
     elif digits.startswith("213") and len(digits) == 12:
         digits = "0" + digits[3:]
-    # mobile: 05/06/07 + 8 digits (10 total); landline: 02-04 + 7 digits (9 total)
+
     if not (re.fullmatch(r"0[567]\d{8}", digits) or re.fullmatch(r"0[234]\d{7}", digits)):
         raise OrderError("INVALID_PHONE", f"'{raw}' is not a valid Algerian phone number", requested=raw)
     return digits
 
 
+# Provides the internal check quantity helper.
 def _check_quantity(q: Any) -> int:
     if isinstance(q, bool) or not isinstance(q, int) or q < 1 or q > MAX_QUANTITY:
         raise OrderError("INVALID_QUANTITY", f"Quantity must be a whole number between 1 and {MAX_QUANTITY}", requested=q)
@@ -41,23 +43,27 @@ def _check_quantity(q: Any) -> int:
 
 
 class OrderSession:
+    # Initializes a new OrderSession instance.
     def __init__(self, restaurant: Optional[str] = None, day: str = "samedi"):
         self.order = Order()
         self.day = check_day(day)
-        self.revision = 0                      # +1 on every change
-        self._recap_revision: Optional[int] = None  # revision the customer was last shown
+        self.revision = 0
+        self._recap_revision: Optional[int] = None
         if restaurant:
             self.set_restaurant(restaurant)
 
-    # ---------------------------------------------------------------- state
+
+    # Handles status.
     @property
     def status(self) -> OrderStatus:
         return self.order.status
 
+    # Provides the internal guard helper.
     def _guard(self) -> None:
         if self.order.status == OrderStatus.CONFIRMED:
             raise OrderError("ORDER_CONFIRMED", "This order is already confirmed and can no longer be changed")
 
+    # Provides the internal merge lines helper.
     def _merge_lines(self) -> None:
         merged: List[OrderItem] = []
         for l in self.order.items:
@@ -71,6 +77,7 @@ class OrderSession:
                 merged.append(l)
         self.order.items = merged
 
+    # Provides the internal touch helper.
     def _touch(self) -> None:
         self._merge_lines()
         self.revision += 1
@@ -81,6 +88,7 @@ class OrderSession:
         else:
             self.order.status = OrderStatus.RECAP
 
+    # What the bot must still ask for, in a sensible asking order.
     def missing_fields(self) -> List[Missing]:
         """What the bot must still ask for, in a sensible asking order."""
         o = self.order
@@ -106,6 +114,7 @@ class OrderSession:
                     "minimum": res.minimum_order, "subtotal": res.pricing.subtotal, "shortfall": res.shortfall}))
         return out
 
+    # Live price of the basket, or None while a size/quantity is still unknown.
     def pricing(self) -> Optional[PricingResult]:
         """Live price of the basket, or None while a size/quantity is still unknown."""
         o = self.order
@@ -113,7 +122,8 @@ class OrderSession:
             return None
         return compute_pricing(o, self.day)
 
-    # ---------------------------------------------------------------- line lookup
+
+    # Provides the internal resolve line helper.
     def _resolve_line(self, item_id: Optional[str] = None, line: Optional[int] = None) -> int:
         items = self.order.items
         if line is not None:
@@ -134,12 +144,14 @@ class OrderSession:
             return 0
         raise OrderError("AMBIGUOUS_LINE", "Several lines in the basket - say which one", lines=list(range(len(items))))
 
-    # ---------------------------------------------------------------- actions (what the LLM may ask for)
+
+    # Updates the state by set day.
     def set_day(self, day: str) -> None:
         self._guard()
         self.day = check_day(day)
         self._touch()
 
+    # Updates the state by set restaurant.
     def set_restaurant(self, restaurant: str) -> None:
         self._guard()
         rid = get_restaurant(restaurant)["id"]
@@ -149,6 +161,7 @@ class OrderSession:
         self.order.restaurant = rid
         self._touch()
 
+    # Updates the state by add item.
     def add_item(self, item_id: str, size: Optional[str] = None, quantity: Optional[int] = None,
                  removed_ingredients: Iterable[str] = (), supplements: Iterable[str] = ()) -> None:
         self._guard()
@@ -166,6 +179,7 @@ class OrderSession:
         self.order.items.append(line)
         self._touch()
 
+    # Updates the state by set size.
     def set_size(self, size: str, item_id: Optional[str] = None, line: Optional[int] = None) -> None:
         self._guard()
         idx = self._resolve_line(item_id, line)
@@ -176,17 +190,20 @@ class OrderSession:
         l.size = new
         self._touch()
 
+    # Updates the state by set quantity.
     def set_quantity(self, quantity: int, item_id: Optional[str] = None, line: Optional[int] = None) -> None:
         self._guard()
         idx = self._resolve_line(item_id, line)
         self.order.items[idx].quantity = _check_quantity(quantity)
         self._touch()
 
+    # Updates the state by remove item.
     def remove_item(self, item_id: Optional[str] = None, line: Optional[int] = None) -> None:
         self._guard()
         self.order.items.pop(self._resolve_line(item_id, line))
         self._touch()
 
+    # Updates the state by remove ingredient.
     def remove_ingredient(self, ingredient: str, item_id: Optional[str] = None, line: Optional[int] = None) -> None:
         self._guard()
         l = self.order.items[self._resolve_line(item_id, line)]
@@ -194,6 +211,7 @@ class OrderSession:
         l.removed_ingredients = l.removed_ingredients + [ing]
         self._touch()
 
+    # Updates the state by restore ingredient.
     def restore_ingredient(self, ingredient: str, item_id: Optional[str] = None, line: Optional[int] = None) -> None:
         self._guard()
         l = self.order.items[self._resolve_line(item_id, line)]
@@ -203,6 +221,7 @@ class OrderSession:
         l.removed_ingredients = [x for x in l.removed_ingredients if x != ing]
         self._touch()
 
+    # Updates the state by add supplement.
     def add_supplement(self, supplement: str, item_id: Optional[str] = None, line: Optional[int] = None) -> None:
         self._guard()
         l = self.order.items[self._resolve_line(item_id, line)]
@@ -210,6 +229,7 @@ class OrderSession:
         l.supplements = l.supplements + [sid]
         self._touch()
 
+    # Updates the state by remove supplement.
     def remove_supplement(self, supplement: str, item_id: Optional[str] = None, line: Optional[int] = None) -> None:
         self._guard()
         l = self.order.items[self._resolve_line(item_id, line)]
@@ -219,6 +239,7 @@ class OrderSession:
         l.supplements = [x for x in l.supplements if x != sid]
         self._touch()
 
+    # Updates the state by set address.
     def set_address(self, address: str) -> None:
         self._guard()
         a = re.sub(r"\s+", " ", str(address or "")).strip()
@@ -227,12 +248,14 @@ class OrderSession:
         self.order.address = a
         self._touch()
 
+    # Updates the state by set phone.
     def set_phone(self, phone: str) -> None:
         self._guard()
         self.order.phone = normalize_phone(phone)
         self._touch()
 
-    # ---------------------------------------------------------------- recap + confirmation gate
+
+    # Provides the internal ticket helper.
     def _ticket(self, status: OrderStatus) -> Ticket:
         res = compute_pricing(self.order, self.day)
         return Ticket(
@@ -244,6 +267,7 @@ class OrderSession:
             status=status,
         )
 
+    # Return the summary to show the customer and remember that THIS version was shown.
     def recap(self) -> Ticket:
         """Return the summary to show the customer and remember that THIS version was shown."""
         if self.order.status != OrderStatus.RECAP:
@@ -252,6 +276,7 @@ class OrderSession:
         self._recap_revision = self.revision
         return self._ticket(OrderStatus.RECAP)
 
+    # Customer said yes. Only valid if they said it to the current summary.
     def confirm(self) -> Ticket:
         """Customer said yes. Only valid if they said it to the current summary."""
         if self.order.status == OrderStatus.CONFIRMED:
@@ -265,7 +290,8 @@ class OrderSession:
         self.order.status = OrderStatus.CONFIRMED
         return self._ticket(OrderStatus.CONFIRMED)
 
-    # ---------------------------------------------------------------- state for the LLM prompt / UI
+
+    # Handles snapshot.
     def snapshot(self) -> Dict[str, Any]:
         o = self.order
         lines = []

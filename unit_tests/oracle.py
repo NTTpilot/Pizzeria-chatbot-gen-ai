@@ -5,10 +5,12 @@ import json
 from pizzabot.llm import LLMResponse
 
 
+# Handles add.
 def add(item, size=None, quantity=1, rm=(), sup=()):
     return dict(type="add_item", item=item, size=size, quantity=quantity, removed_ingredients=list(rm), supplements=list(sup))
 
 
+# Handles contact.
 def contact(address, phone):
     return [dict(type="set_address", address=address), dict(type="set_phone", phone=phone)]
 
@@ -37,10 +39,12 @@ SCRIPT = {
 class ScriptedLLM:
     backend, model = "scripted", "scripted-oracle"
 
+    # Initializes a new ScriptedLLM instance.
     def __init__(self, replies=()):
         self.replies = list(replies)
         self.calls = []
 
+    # Handles chat.
     def chat(self, messages, json_mode=False, max_tokens=800):
         self.calls.append(messages)
         reply = self.replies.pop(0)

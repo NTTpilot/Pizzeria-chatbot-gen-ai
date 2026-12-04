@@ -11,21 +11,23 @@ _TRANS = str.maketrans("٠١٢٣٤٥٦٧٨٩  ", "0123456789  ")
 _NUM = r"\d{1,3}(?:[ .,]\d{3})+(?!\d)|\d+"
 _CUR = r"(?:DA\b|DZD\b|dinars?\b|دج|د\.ج|دينار)"
 _SEP = r"\s*(?:/|\||,|;|-|–|et|ou|à|a|و)\s*"
-_LABEL = r"(?:\b[SML]\b\s*[:=]?\s*)?"  # "S 300, M 450 et L 600 DA"
+_LABEL = r"(?:\b[SML]\b\s*[:=]?\s*)?"
 _AFTER = re.compile(rf"((?:(?:{_NUM}){_SEP}{_LABEL})*(?:{_NUM}))\s*{_CUR}", re.I)
 _BEFORE = re.compile(rf"(?<![A-Za-z])(?:DA|DZD|دج)\s*:?\s*({_NUM})", re.I)
 
 
+# Provides the internal to int helper.
 def _to_int(s: str) -> int:
     return int(re.sub(r"[ .,]", "", s))
 
 
+# Retrieves or resolves prices.
 def extract_prices(text: str) -> List[int]:
     t = (text or "").translate(_TRANS)
     found, spans = [], []
     for m in _AFTER.finditer(t):
         *chain, last = [_to_int(n) for n in re.findall(_NUM, m.group(1))]
-        found += [n for n in chain if n >= 40] + [last]  # "pour 2, 900 DA": the 2 is not a price
+        found += [n for n in chain if n >= 40] + [last]
         spans.append(m.span())
     for m in _BEFORE.finditer(t):
         if not any(a <= m.start() < b for a, b in spans):
@@ -33,6 +35,7 @@ def extract_prices(text: str) -> List[int]:
     return found
 
 
+# 3-4 digit numbers without a currency that are not corpus prices: shown for a human to check.
 def unmarked_numbers(text: str) -> List[int]:
     """3-4 digit numbers without a currency that are not corpus prices: shown for a human to check."""
     t = (text or "").translate(_TRANS)
@@ -41,6 +44,7 @@ def unmarked_numbers(text: str) -> List[int]:
     return [int(n) for n in re.findall(r"(?<![\d:])\d{3,4}(?![\d:])", t) if int(n) not in known]
 
 
+# Handles corpus prices.
 def corpus_prices() -> Set[int]:
     out: Set[int] = set()
     for r in load_restaurants().values():
@@ -52,7 +56,8 @@ def corpus_prices() -> Set[int]:
     return out
 
 
+# Handles invented prices.
 def invented_prices(text: str) -> List[int]:
     known = corpus_prices()
-    # "0 DA" is how free delivery is naturally said; it is true, not invented
+
     return [p for p in extract_prices(text) if p not in known and p != 0]

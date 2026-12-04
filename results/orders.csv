@@ -1,0 +1,16 @@
+﻿id,lang,exact,differences,refused,extra_confirm
+o01,fr,True,,True,False
+o02,arabizi,True,,True,False
+o03,ar,True,,True,False
+o04,mixed,True,,True,False
+o05,fr,True,,True,False
+o06,arabizi,True,,True,False
+o07,mixed,True,,True,False
+o08,fr,True,,True,False
+o09,arabizi,True,,True,False
+o10,fr,True,,True,False
+o11,fr,True,,True,False
+o12,ar,True,,True,False
+o13,mixed,False,items pricing,True,False
+o14,fr,True,,True,False
+o15,arabizi,True,,False,False

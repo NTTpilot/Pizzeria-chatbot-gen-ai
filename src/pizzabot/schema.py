@@ -8,10 +8,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class OrderStatus(str, Enum):
-    COLLECTING = "COLLECTING"      # order still empty / just started
-    MISSING_INFO = "MISSING_INFO"  # something required is missing (size, quantity, address, phone, minimum)
-    RECAP = "RECAP"                # everything is there: show the summary, wait for an explicit yes
-    CONFIRMED = "CONFIRMED"        # locked
+    COLLECTING = "COLLECTING"
+    MISSING_INFO = "MISSING_INFO"
+    RECAP = "RECAP"
+    CONFIRMED = "CONFIRMED"
 
 
 class OrderItem(BaseModel):
@@ -24,6 +24,7 @@ class OrderItem(BaseModel):
     removed_ingredients: List[str] = Field(default_factory=list)
     supplements: List[str] = Field(default_factory=list)
 
+    # Provides the internal sorted unique helper.
     @field_validator("removed_ingredients", "supplements")
     @classmethod
     def _sorted_unique(cls, v: List[str]) -> List[str]:
@@ -76,7 +77,7 @@ class Ticket(BaseModel):
 
 class Missing(BaseModel):
     """One thing the bot must still ask for. `line` is the 0-based basket line it concerns."""
-    field: str  # restaurant | items | size | quantity | address | phone | minimum_order
+    field: str
     line: Optional[int] = None
     item_id: Optional[str] = None
     info: Dict[str, Any] = Field(default_factory=dict)

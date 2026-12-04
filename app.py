@@ -15,12 +15,15 @@ from pizzabot.pricing import DAYS
 from pizzabot.rag import Retriever
 
 
+# Creates or computes ui.
 def build_ui(llm, retriever):
     names = [(r["name"], rid) for rid, r in sorted(load_restaurants().items())]
 
+    # Handles new bot.
     def new_bot(rid, day, mode):
         return Bot(llm, retriever, restaurant=rid or None, day=day, qa_mode=mode)
 
+    # Handles panel.
     def panel(bot):
         snap = bot.session.snapshot()
         p = snap["pricing"]
@@ -28,6 +31,7 @@ def build_ui(llm, retriever):
                  f"livraison {p['delivery_fee']}") if p else "### Total : —"
         return f"**Statut : {snap['status']}**\n\n{total}", snap
 
+    # Handles send.
     def send(message, history, bot, rid, day, mode):
         bot = bot or new_bot(rid, day, mode)
         if not (message or "").strip():
@@ -41,6 +45,7 @@ def build_ui(llm, retriever):
                              {"role": "assistant", "content": reply.replace("\n", "  \n")}]
         return "", history, bot, *panel(bot), bot.session.order.restaurant
 
+    # Handles reset.
     def reset(rid, day, mode):
         bot = new_bot(rid, day, mode)
         return [], bot, *panel(bot)
@@ -60,11 +65,12 @@ def build_ui(llm, retriever):
                 summary = gr.Markdown("**Statut : COLLECTING**\n\n### Total : —")
                 basket = gr.JSON(label="Panier (état Python)")
         box.submit(send, [box, chat, state, resto, day, mode], [box, chat, state, summary, basket, resto])
-        for trigger in (clear.click, resto.input, day.input):  # changing restaurant/day starts a new order
+        for trigger in (clear.click, resto.input, day.input):
             trigger(reset, [resto, day, mode], [chat, state, summary, basket])
     return demo
 
 
+# Runs the main program entry point.
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model")
@@ -74,7 +80,7 @@ def main():
     args = ap.parse_args()
     try:
         llm = make_llm(args.model)
-        llm.chat([{"role": "user", "content": "ping"}], max_tokens=1)  # fail now, not during the demo
+        llm.chat([{"role": "user", "content": "ping"}], max_tokens=1)
         retriever = Retriever(make_embedder(args.embed_backend))
     except LLMError as e:
         raise SystemExit(f"Cannot start: {e}\nSee README.md (is Ollama running and are the models pulled?)")

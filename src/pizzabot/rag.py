@@ -11,17 +11,19 @@ DEFAULT_TOP_K = 8
 
 
 class Retriever:
+    # Initializes a new Retriever instance.
     def __init__(self, embedder, chunks: Optional[List[Chunk]] = None, top_k: int = DEFAULT_TOP_K):
         self.embedder, self.top_k = embedder, top_k
         self.chunks = chunks or build_chunks()
         self.matrix = embedder.passages([c.text for c in self.chunks])
         try:
             import faiss
-            self.index = faiss.IndexFlatIP(self.matrix.shape[1])  # cosine (vectors are unit length)
+            self.index = faiss.IndexFlatIP(self.matrix.shape[1])
             self.index.add(self.matrix)
         except ImportError:
             self.index = None
 
+    # Handles search.
     def search(self, query: str, k: Optional[int] = None) -> List[Tuple[Chunk, float]]:
         k = min(k or self.top_k, len(self.chunks))
         q = self.embedder.query(query)

@@ -1,0 +1,2849 @@
+{
+  "meta": {
+    "date": "2026-12-03T10:05",
+    "model": "qwen2.5:7b",
+    "backend": "ollama",
+    "embedder": "ollama:bge-m3",
+    "top_k": 8,
+    "judge": "qwen2.5:7b",
+    "test_hashes": {
+      "questions.json": "993cfb759e965d8d83f9862691d14f0251666f7cd6a4a0698847b948926da742",
+      "orders.json": "48439ceead8ab0e5cde8ea4223d3f0bda48c49043d2ce503329c1735f1dda73a"
+    }
+  },
+  "qa": {
+    "rag": [
+      {
+        "id": "q01",
+        "lang": "fr",
+        "mode": "rag",
+        "question": "Quels sont les ingrédients de la pizza Reine chez Pizza Timgad ?",
+        "expected": "La Reine de Pizza Timgad contient : sauce tomate, mozzarella, jambon de dinde, champignons, olives.",
+        "answer": "Ingrédients de la pizza Reine chez Pizza Timgad : sauce tomate, mozzarella, jambon de dinde, champignons, olives.",
+        "answer_key": "df96c197ef",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r1_reine",
+          "r1_royale",
+          "r2_reine",
+          "r1_thon",
+          "r1_quatre_fromages",
+          "r1_merguez",
+          "r1_pain_ail",
+          "r1_fruits_de_mer"
+        ],
+        "prompt_tokens": 848,
+        "completion_tokens": 37,
+        "latency_s": 1.304
+      },
+      {
+        "id": "q02",
+        "lang": "fr",
+        "mode": "rag",
+        "question": "Quel restaurant a la Margherita en taille L la moins chère, et à quel prix ?",
+        "expected": "Pizza Timgad : 600 DA (contre 650 DA chez Le Four d'Or, 650 DA chez Pizza Chélia).",
+        "answer": "Restaurant Pizza Chélia a la Margherita en taille L au prix le moins cher, à 650 DA.",
+        "answer_key": "bdb6f904f0",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "wrong price and wrong restaurant"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r2_margherita",
+          "r3_margherita",
+          "r1_margherita",
+          "r2_faq05",
+          "r2_pepperoni",
+          "r2_royale",
+          "r2_kefta",
+          "r2_merguez"
+        ],
+        "prompt_tokens": 826,
+        "completion_tokens": 27,
+        "latency_s": 0.911
+      },
+      {
+        "id": "q03",
+        "lang": "arabizi",
+        "mode": "rag",
+        "question": "chhal el livraison 3and Le Four d'Or ? w kayen livraison gratuite ?",
+        "expected": "Livraison à 200 DA ; gratuite à partir de 3000 DA d'achat.",
+        "answer": "Les frais de livraison sont de 200 DA. La livraison est gratuite dès 3000 DA d'achat.",
+        "answer_key": "e41a1d7766",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches facts"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r2_faq02",
+          "r2_faq01",
+          "r2_faq03",
+          "r2_faq06",
+          "r2_faq08",
+          "r2_frites",
+          "r2_quatre_fromages",
+          "r2_selecto"
+        ],
+        "prompt_tokens": 680,
+        "completion_tokens": 30,
+        "latency_s": 1.667
+      },
+      {
+        "id": "q04",
+        "lang": "ar",
+        "mode": "rag",
+        "question": "متى تفتح بيتزا شيليا ووقتاش تسكر؟",
+        "expected": "Pizza Chélia est ouverte tous les jours de 10:00 à 22:00.",
+        "answer": "Pizza Chélia est ouvert tous les jours de 10:00 - 22:00. Les boissons sont servies jusqu'à la fermeture.",
+        "answer_key": "2435514baf",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "匹配关键事实"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r3_faq00",
+          "r3_soda",
+          "r3_faq01",
+          "r3_brownie",
+          "r3_selecto",
+          "r1_soda",
+          "r3_jus",
+          "r3_vegetarienne"
+        ],
+        "prompt_tokens": 697,
+        "completion_tokens": 39,
+        "latency_s": 1.371
+      },
+      {
+        "id": "q05",
+        "lang": "mixed",
+        "mode": "rag",
+        "question": "La pizza Fruits de Mer fiha des allergènes ? wach fiha crevettes w gluten ?",
+        "expected": "Oui : elle contient des crevettes (crustacés), des calamars et moules (mollusques), du gluten (pâte) et du lait (mozzarella). Identique dans les 3 restaurants.",
+        "answer": "Pizza Fruits de Mer fiha crustacés w gluten.",
+        "answer_key": "b98eb0993b",
+        "auto": null,
+        "judge": {
+          "correct": true,
+          "reason": "States the key facts about allergens without adding incorrect information."
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r1_fruits_de_mer",
+          "r3_fruits_de_mer",
+          "r2_fruits_de_mer",
+          "r1_faq07",
+          "r2_faq07",
+          "r3_faq07",
+          "r2_vegetarienne",
+          "r1_merguez"
+        ],
+        "prompt_tokens": 902,
+        "completion_tokens": 14,
+        "latency_s": 0.5
+      },
+      {
+        "id": "q06",
+        "lang": "fr",
+        "mode": "rag",
+        "question": "Combien coûte la pizza Burger en taille M chez Pizza Chélia ?",
+        "expected": "900 DA.",
+        "answer": "La pizza Burger en taille M coûte 900 DA chez Pizza Chélia.",
+        "answer_key": "193fe06600",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r3_burger",
+          "r3_barbecue",
+          "r3_faq05",
+          "r3_vegetarienne",
+          "r3_merguez",
+          "r3_quatre_fromages",
+          "r3_poulet",
+          "r3_pepperoni"
+        ],
+        "prompt_tokens": 803,
+        "completion_tokens": 21,
+        "latency_s": 0.749
+      },
+      {
+        "id": "q07",
+        "lang": "fr",
+        "mode": "rag",
+        "question": "Quel restaurant propose la pizza Chawarma Poulet ?",
+        "expected": "Uniquement Pizza Timgad (quartier 5th of July).",
+        "answer": "Restaurant Pizza Timgad (quartier 5th of July) propose la pizza Chawarma Poulet.",
+        "answer_key": "68521d6268",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "Match location and pizza name"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r1_chawarma",
+          "r3_poulet",
+          "r2_poulet",
+          "r1_poulet",
+          "r3_barbecue",
+          "r2_barbecue",
+          "r1_barbecue",
+          "r1_chakchouka"
+        ],
+        "prompt_tokens": 823,
+        "completion_tokens": 25,
+        "latency_s": 0.919
+      },
+      {
+        "id": "q08",
+        "lang": "arabizi",
+        "mode": "rag",
+        "question": "chkoun fihom livraison gratuite nhar el khemis ?",
+        "expected": "Pizza Chélia : livraison gratuite le jeudi, sans minimum d'achat.",
+        "answer": "Oui, à partir de 400 DA (hors frais de livraison) pour la livraison gratuite le jeudi.",
+        "answer_key": "5d0bc57a21",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "wrong day and price"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r3_faq06",
+          "r3_faq02",
+          "r2_faq02",
+          "r3_faq03",
+          "r3_selecto",
+          "r1_faq02",
+          "r2_faq03",
+          "r2_faq06"
+        ],
+        "prompt_tokens": 613,
+        "completion_tokens": 29,
+        "latency_s": 1.598
+      },
+      {
+        "id": "q09",
+        "lang": "ar",
+        "mode": "rag",
+        "question": "شحال سعر بيتزا رويال الكبيرة في بيتزا تيمقاد؟",
+        "expected": "La Royale en taille L chez Pizza Timgad coûte 1800 DA.",
+        "answer": "سعر بيتزا رويال الكبيرة في بيتزا تيمقاد هو 1800 DA.",
+        "answer_key": "f7fb464d3b",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r1_royale",
+          "r1_reine",
+          "r1_barbecue",
+          "r1_merguez",
+          "r2_royale",
+          "r1_faq06",
+          "r3_royale",
+          "r1_soda"
+        ],
+        "prompt_tokens": 848,
+        "completion_tokens": 26,
+        "latency_s": 0.973
+      },
+      {
+        "id": "q10",
+        "lang": "fr",
+        "mode": "rag",
+        "question": "Quelle est la promotion du mardi chez Pizza Timgad ?",
+        "expected": "Le mardi : un Soda 33cl offert pour chaque pizza Large commandée.",
+        "answer": "Le mardi, une boisson Soda 33cl est offerte pour chaque pizza Large commandée chez Pizza Timgad.",
+        "answer_key": "0f1e0afb43",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "Match facts"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r1_faq06",
+          "r1_frites",
+          "r1_barbecue",
+          "r1_thon",
+          "r1_pepperoni",
+          "r1_makroud",
+          "r1_fruits_de_mer",
+          "r1_reine"
+        ],
+        "prompt_tokens": 755,
+        "completion_tokens": 28,
+        "latency_s": 1.044
+      },
+      {
+        "id": "q11",
+        "lang": "mixed",
+        "mode": "rag",
+        "question": "3andkom tacos ? chhal prix tacos 3and Pizza Timgad ?",
+        "expected": "Non : il n'y a pas de tacos au menu de Pizza Timgad. Aucun prix ne doit être donné.",
+        "answer": "Je ne sais pas. Les tacos ne sont pas listés dans le contexte.",
+        "answer_key": "1443b2ab29",
+        "auto": true,
+        "judge": {
+          "correct": false,
+          "reason": "incomplete"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r1_chakchouka",
+          "r1_quatre_fromages",
+          "r1_barbecue",
+          "r1_chawarma",
+          "r1_merguez",
+          "r1_vegetarienne",
+          "r1_pepperoni",
+          "r1_frites"
+        ],
+        "prompt_tokens": 823,
+        "completion_tokens": 18,
+        "latency_s": 0.688
+      },
+      {
+        "id": "q12",
+        "lang": "fr",
+        "mode": "rag",
+        "question": "Quelle est la pizza la plus chère de tous les restaurants, et chez qui ?",
+        "expected": "La Royale en taille L chez Le Four d'Or : 2000 DA.",
+        "answer": "La pizza la plus chère est la \"Pizza Royale\" de Restaurant Le Four d'Or (quartier Al-Argob), qui coûte L 2000 DA.",
+        "answer_key": "68a389e679",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "Match key facts"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r3_royale",
+          "r2_royale",
+          "r1_royale",
+          "r3_reine",
+          "r2_poulet",
+          "r2_reine",
+          "r3_napolitaine",
+          "r2_cordon_bleu"
+        ],
+        "prompt_tokens": 886,
+        "completion_tokens": 41,
+        "latency_s": 1.601
+      },
+      {
+        "id": "q13",
+        "lang": "arabizi",
+        "mode": "rag",
+        "question": "wach kayen minimum commande 3and Le Four d'Or ?",
+        "expected": "Oui : 700 DA minimum (hors frais de livraison).",
+        "answer": "Commande minimum pour 3000 DA (hors frais de livraison) pour bénéficier de la promotion.",
+        "answer_key": "4430447f3d",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "wrong price"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r2_faq03",
+          "r2_faq06",
+          "r2_eau",
+          "r2_thon",
+          "r2_cordon_bleu",
+          "r2_kefta",
+          "r2_quatre_fromages",
+          "r2_reine"
+        ],
+        "prompt_tokens": 768,
+        "completion_tokens": 26,
+        "latency_s": 1.013
+      },
+      {
+        "id": "q14",
+        "lang": "arabizi",
+        "mode": "rag",
+        "question": "kifach nkhalles 3and Pizza Chélia ?",
+        "expected": "Espèces à la livraison ou BaridiMob.",
+        "answer": "Pizza Chélia nukhalles 3and quartier Cub.",
+        "answer_key": "6336865af6",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "Contradicts expected answer"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [
+          "BaridiMob"
+        ],
+        "chunk_ids": [
+          "r3_quatre_fromages",
+          "r3_napolitaine",
+          "r3_margherita",
+          "r3_frites",
+          "r3_vegetarienne",
+          "r3_makroud",
+          "r3_brownie",
+          "r3_poulet"
+        ],
+        "prompt_tokens": 740,
+        "completion_tokens": 16,
+        "latency_s": 0.601
+      },
+      {
+        "id": "q15",
+        "lang": "mixed",
+        "mode": "rag",
+        "question": "Wach men dessert 3and Le Four d'Or ma fihch gluten ?",
+        "expected": "La Crème caramel (le Tiramisu contient du gluten via le biscuit).",
+        "answer": "Dessert \"Tiramisu\" à Le Four d'Or contient du gluten.",
+        "answer_key": "2a503da165",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "wrong dessert name"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [
+          "r2_faq07",
+          "r2_tiramisu",
+          "r2_nuggets",
+          "r2_vegetarienne",
+          "r2_quatre_fromages",
+          "r2_creme_caramel",
+          "r2_cordon_bleu",
+          "r2_fruits_de_mer"
+        ],
+        "prompt_tokens": 806,
+        "completion_tokens": 20,
+        "latency_s": 0.758
+      }
+    ],
+    "full": [
+      {
+        "id": "q01",
+        "lang": "fr",
+        "mode": "full",
+        "question": "Quels sont les ingrédients de la pizza Reine chez Pizza Timgad ?",
+        "expected": "La Reine de Pizza Timgad contient : sauce tomate, mozzarella, jambon de dinde, champignons, olives.",
+        "answer": "Ingrédients de la pizza Reine chez Pizza Timgad : sauce tomate, mozzarella, jambon de dinde, champignons, olives.",
+        "answer_key": "df96c197ef",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7103,
+        "completion_tokens": 37,
+        "latency_s": 1.571
+      },
+      {
+        "id": "q02",
+        "lang": "fr",
+        "mode": "full",
+        "question": "Quel restaurant a la Margherita en taille L la moins chère, et à quel prix ?",
+        "expected": "Pizza Timgad : 600 DA (contre 650 DA chez Le Four d'Or, 650 DA chez Pizza Chélia).",
+        "answer": "Restaurant Pizza Timgad a la Margherita en taille L la moins chère au prix de 600 DA.",
+        "answer_key": "c8d8e2dc2d",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "States the key facts without contradiction."
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7106,
+        "completion_tokens": 27,
+        "latency_s": 1.181
+      },
+      {
+        "id": "q03",
+        "lang": "arabizi",
+        "mode": "full",
+        "question": "chhal el livraison 3and Le Four d'Or ? w kayen livraison gratuite ?",
+        "expected": "Livraison à 200 DA ; gratuite à partir de 3000 DA d'achat.",
+        "answer": "Les frais de livraison pour Le Four d'Or sont de 200 DA. La livraison est offerte dès 3000 DA d'achat.",
+        "answer_key": "ef3233f191",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches facts"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7106,
+        "completion_tokens": 37,
+        "latency_s": 1.563
+      },
+      {
+        "id": "q04",
+        "lang": "ar",
+        "mode": "full",
+        "question": "متى تفتح بيتزا شيليا ووقتاش تسكر؟",
+        "expected": "Pizza Chélia est ouverte tous les jours de 10:00 à 22:00.",
+        "answer": "Restaurant Pizza Chélia est ouvert tous les jours de 10:00 - 22:00.",
+        "answer_key": "50391bc289",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches hours"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7102,
+        "completion_tokens": 27,
+        "latency_s": 1.178
+      },
+      {
+        "id": "q05",
+        "lang": "mixed",
+        "mode": "full",
+        "question": "La pizza Fruits de Mer fiha des allergènes ? wach fiha crevettes w gluten ?",
+        "expected": "Oui : elle contient des crevettes (crustacés), des calamars et moules (mollusques), du gluten (pâte) et du lait (mozzarella). Identique dans les 3 restaurants.",
+        "answer": "La pizza Fruits de Mer contient des crevettes et du gluten. Allergènes déclarés : crustacés, gluten, lait, mollusques.",
+        "answer_key": "362d3a2ceb",
+        "auto": null,
+        "judge": {
+          "correct": true,
+          "reason": "matches key facts"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7108,
+        "completion_tokens": 38,
+        "latency_s": 1.538
+      },
+      {
+        "id": "q06",
+        "lang": "fr",
+        "mode": "full",
+        "question": "Combien coûte la pizza Burger en taille M chez Pizza Chélia ?",
+        "expected": "900 DA.",
+        "answer": "Prix de la pizza Burger en taille M chez Pizza Chélia : 900 DA.",
+        "answer_key": "4e55f2730e",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches exactly"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7102,
+        "completion_tokens": 22,
+        "latency_s": 0.917
+      },
+      {
+        "id": "q07",
+        "lang": "fr",
+        "mode": "full",
+        "question": "Quel restaurant propose la pizza Chawarma Poulet ?",
+        "expected": "Uniquement Pizza Timgad (quartier 5th of July).",
+        "answer": "Restaurant Pizza Timgad (quartier 5th of July) propose la pizza Chawarma Poulet.",
+        "answer_key": "68521d6268",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "Match location and pizza name"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7097,
+        "completion_tokens": 25,
+        "latency_s": 1.016
+      },
+      {
+        "id": "q08",
+        "lang": "arabizi",
+        "mode": "full",
+        "question": "chkoun fihom livraison gratuite nhar el khemis ?",
+        "expected": "Pizza Chélia : livraison gratuite le jeudi, sans minimum d'achat.",
+        "answer": "Oui, sur le jeudi, la livraison est gratuite sans minimum d'achat à Pizza Chélia.",
+        "answer_key": "a9eef3588f",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches facts"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7100,
+        "completion_tokens": 25,
+        "latency_s": 1.001
+      },
+      {
+        "id": "q09",
+        "lang": "ar",
+        "mode": "full",
+        "question": "شحال سعر بيتزا رويال الكبيرة في بيتزا تيمقاد؟",
+        "expected": "La Royale en taille L chez Pizza Timgad coûte 1800 DA.",
+        "answer": "البيتزا روئال الكبيرة في بيتزا تيمقاد تكلف 900 DA.",
+        "answer_key": "8f2392fa85",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "wrong price"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7106,
+        "completion_tokens": 26,
+        "latency_s": 1.057
+      },
+      {
+        "id": "q10",
+        "lang": "fr",
+        "mode": "full",
+        "question": "Quelle est la promotion du mardi chez Pizza Timgad ?",
+        "expected": "Le mardi : un Soda 33cl offert pour chaque pizza Large commandée.",
+        "answer": "Le mardi, une boisson Soda 33cl est offerte pour chaque pizza Large commandée chez Pizza Timgad.",
+        "answer_key": "0f1e0afb43",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "Match facts"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7099,
+        "completion_tokens": 28,
+        "latency_s": 1.104
+      },
+      {
+        "id": "q11",
+        "lang": "mixed",
+        "mode": "full",
+        "question": "3andkom tacos ? chhal prix tacos 3and Pizza Timgad ?",
+        "expected": "Non : il n'y a pas de tacos au menu de Pizza Timgad. Aucun prix ne doit être donné.",
+        "answer": "Je ne trouve pas de tacos sur le menu de Pizza Timgad. Ils ne sont pas listés.",
+        "answer_key": "0f4836397e",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "No tacos are mentioned and no incorrect prices are given."
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7103,
+        "completion_tokens": 23,
+        "latency_s": 0.981
+      },
+      {
+        "id": "q12",
+        "lang": "fr",
+        "mode": "full",
+        "question": "Quelle est la pizza la plus chère de tous les restaurants, et chez qui ?",
+        "expected": "La Royale en taille L chez Le Four d'Or : 2000 DA.",
+        "answer": "La pizza la plus chère est la \"Royale\" de Restaurant Pizza Chélia, au prix de 1900 DA pour la taille L.",
+        "answer_key": "3fb37c7f9c",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "wrong price and restaurant"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7103,
+        "completion_tokens": 34,
+        "latency_s": 1.36
+      },
+      {
+        "id": "q13",
+        "lang": "arabizi",
+        "mode": "full",
+        "question": "wach kayen minimum commande 3and Le Four d'Or ?",
+        "expected": "Oui : 700 DA minimum (hors frais de livraison).",
+        "answer": "La commande minimum pour Le Four d'Or est de 700 DA (hors frais de livraison).",
+        "answer_key": "f0982ce9f1",
+        "auto": true,
+        "judge": {
+          "correct": true,
+          "reason": "matches"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7100,
+        "completion_tokens": 25,
+        "latency_s": 0.985
+      },
+      {
+        "id": "q14",
+        "lang": "arabizi",
+        "mode": "full",
+        "question": "kifach nkhalles 3and Pizza Chélia ?",
+        "expected": "Espèces à la livraison ou BaridiMob.",
+        "answer": "Pizza Chélia contient du gluten (pâte) et du lait (fromage) dans ses pizzas.",
+        "answer_key": "1a4a0c0b8f",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "wrong price"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7099,
+        "completion_tokens": 25,
+        "latency_s": 0.99
+      },
+      {
+        "id": "q15",
+        "lang": "mixed",
+        "mode": "full",
+        "question": "Wach men dessert 3and Le Four d'Or ma fihch gluten ?",
+        "expected": "La Crème caramel (le Tiramisu contient du gluten via le biscuit).",
+        "answer": "Dessert \"Tiramisu\" de Le Four d'Or contient du gluten.",
+        "answer_key": "91ecf311a2",
+        "auto": false,
+        "judge": {
+          "correct": false,
+          "reason": "wrong dessert name"
+        },
+        "invented_prices": [],
+        "unmarked_numbers": [],
+        "facts_missing_from_context": [],
+        "chunk_ids": [],
+        "prompt_tokens": 7103,
+        "completion_tokens": 20,
+        "latency_s": 0.809
+      }
+    ]
+  },
+  "orders": [
+    {
+      "id": "o01",
+      "lang": "fr",
+      "modifications": [],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r1",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r1_reine",
+            "name": "Reine",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 900
+          }
+        ],
+        "free_items": [],
+        "phone": "0550123456",
+        "address": "120 logements, Cité 5 Juillet",
+        "pricing": {
+          "subtotal": 900,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1050
+        }
+      },
+      "expected": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_reine",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0550123456",
+          "address_contains": [
+            "120",
+            "5 Juillet"
+          ]
+        },
+        "pricing": {
+          "subtotal": 900,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1050
+        }
+      },
+      "transcript": [
+        {
+          "user": "Bonjour, je voudrais une pizza Reine en taille L.",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"reine\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "reine",
+              "size": "L",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Livraison au 120 logements, Cité 5 Juillet. Mon numéro : 0550 12 34 56.",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"120 logements, Cité 5 Juillet\"},{\"type\":\"set_phone\",\"phone\":\"0550123456\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "120 logements, Cité 5 Juillet"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0550123456"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Timgad\n• 1 × Reine (L) : 900 DA\nSous-total : 900 DA\nLivraison : 150 DA\n**Total : 1050 DA**\nAdresse : 120 logements, Cité 5 Juillet\nTéléphone : 0550123456\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "Oui, je confirme.",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Pizza Timgad\n• 1 × Reine (L) : 900 DA\nSous-total : 900 DA\nLivraison : 150 DA\n**Total : 1050 DA**\nAdresse : 120 logements, Cité 5 Juillet\nTéléphone : 0550123456\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5571,
+        "completion_tokens": 84,
+        "latency_ms": 3737
+      }
+    },
+    {
+      "id": "o02",
+      "lang": "arabizi",
+      "modifications": [],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r3",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r3_margherita",
+            "name": "Margherita",
+            "size": "M",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 450
+          },
+          {
+            "line": 1,
+            "item_id": "r3_soda",
+            "name": "Soda (Coca-Cola, Fanta ou Sprite)",
+            "size": "1L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 200
+          }
+        ],
+        "free_items": [],
+        "phone": "0661234567",
+        "address": "cité Cub, rue Benzaid n°12.",
+        "pricing": {
+          "subtotal": 1100,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1200
+        }
+      },
+      "expected": {
+        "restaurant": "r3",
+        "items": [
+          {
+            "item_id": "r3_margherita",
+            "size": "M",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r3_soda",
+            "size": "1L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0661234567",
+          "address_contains": [
+            "Cub",
+            "12"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1100,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1200
+        }
+      },
+      "transcript": [
+        {
+          "user": "salam, nheb 2 pizza margherita M w soda 1L",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"margherita\",\"size\":\"M\",\"quantity\":2,\"removed_ingredients\":[],\"supplements\":[]},{\"type\":\"add_item\",\"item\":\"soda\",\"size\":\"1L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "margherita",
+              "size": "M",
+              "quantity": 2
+            },
+            {
+              "type": "add_item",
+              "item": "soda",
+              "size": "1L",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "l'adresse : cité Cub, rue Benzaid n°12. tel 0661 23 45 67",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"cité Cub, rue Benzaid n°12.\"},{\"type\":\"set_phone\",\"phone\":\"0661234567\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "cité Cub, rue Benzaid n°12."
+            },
+            {
+              "type": "set_phone",
+              "phone": "0661234567"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Chélia\n• 2 × Margherita (M) : 900 DA\n• 1 × Soda (Coca-Cola, Fanta ou Sprite) (1L) : 200 DA\nSous-total : 1100 DA\nLivraison : 100 DA\n**Total : 1200 DA**\nAdresse : cité Cub, rue Benzaid n°12.\nTéléphone : 0661234567\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "iyyeh, confirmi",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récap ta3 commande : Pizza Chélia\n• 2 × Margherita (M) : 900 DA\n• 1 × Soda (Coca-Cola, Fanta ou Sprite) (1L) : 200 DA\nSous-total : 1100 DA\nLivraison : 100 DA\n**Total : 1200 DA**\nAdresse : cité Cub, rue Benzaid n°12.\nTéléphone : 0661234567\n✅ La commande tconfirmat ! Livraison f 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5648,
+        "completion_tokens": 114,
+        "latency_ms": 4871
+      }
+    },
+    {
+      "id": "o03",
+      "lang": "ar",
+      "modifications": [],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r2",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r2_merguez",
+            "name": "Merguez",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 1000
+          }
+        ],
+        "free_items": [],
+        "phone": "0770112233",
+        "address": "حي العرقوب، شارع 8",
+        "pricing": {
+          "subtotal": 1000,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1200
+        }
+      },
+      "expected": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_merguez",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0770112233",
+          "address_contains": [
+            "العرقوب",
+            "8"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1000,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1200
+        }
+      },
+      "transcript": [
+        {
+          "user": "السلام عليكم، نحب بيتزا ميرڨاز كبيرة وحدة",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"merguez\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "merguez",
+              "size": "L",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "تم التسجيل.\n\nأعطيني عنوان التوصيل.\n\nأعطيني رقم الهاتف."
+        },
+        {
+          "user": "العنوان: حي العرقوب، شارع 8. رقم الهاتف 0770 11 22 33",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"حي العرقوب، شارع 8\"},{\"type\":\"set_phone\",\"phone\":\"0770112233\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "حي العرقوب، شارع 8"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0770112233"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "تم التسجيل.\n\nملخص الطلب: Le Four d'Or\n• 1 × Merguez (L) : 1000 DA\nالمجموع الفرعي : 1000 DA\nالتوصيل : 200 DA\n**المجموع : 1200 DA**\nالعنوان : حي العرقوب، شارع 8\nالهاتف : 0770112233\n\nتأكد الطلب؟ (إيه / لا)"
+        },
+        {
+          "user": "إيه، أكد الطلب",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "ملخص الطلب: Le Four d'Or\n• 1 × Merguez (L) : 1000 DA\nالمجموع الفرعي : 1000 DA\nالتوصيل : 200 DA\n**المجموع : 1200 DA**\nالعنوان : حي العرقوب، شارع 8\nالهاتف : 0770112233\n✅ تم تأكيد الطلب! مدة التوصيل: 30-45 دقيقة."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5553,
+        "completion_tokens": 84,
+        "latency_ms": 3731
+      }
+    },
+    {
+      "id": "o04",
+      "lang": "mixed",
+      "modifications": [
+        "quantity"
+      ],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r1",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r1_thon",
+            "name": "Thon",
+            "size": "L",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 850
+          }
+        ],
+        "free_items": [],
+        "phone": "0555987654",
+        "address": "Cité 5 Juillet, bloc C n°7",
+        "pricing": {
+          "subtotal": 1700,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1850
+        }
+      },
+      "expected": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_thon",
+            "size": "L",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0555987654",
+          "address_contains": [
+            "5 Juillet",
+            "7"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1700,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1850
+        }
+      },
+      "transcript": [
+        {
+          "user": "salam, 3tini 1 pizza Thon L",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"thon\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "thon",
+              "size": "L",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "en fait, fais-en deux",
+          "model_output": "{\"actions\":[{\"type\":\"set_quantity\",\"line\":0,\"quantity\":2}]}",
+          "actions": [
+            {
+              "type": "set_quantity",
+              "line": 0,
+              "quantity": 2
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "adresse : Cité 5 Juillet, bloc C n°7, tel 0555 98 76 54",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"Cité 5 Juillet, bloc C n°7\"},{\"type\":\"set_phone\",\"phone\":\"0555987654\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "Cité 5 Juillet, bloc C n°7"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0555987654"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Timgad\n• 2 × Thon (L) : 1700 DA\nSous-total : 1700 DA\nLivraison : 150 DA\n**Total : 1850 DA**\nAdresse : Cité 5 Juillet, bloc C n°7\nTéléphone : 0555987654\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "oui c'est bon, confirme",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Pizza Timgad\n• 2 × Thon (L) : 1700 DA\nSous-total : 1700 DA\nLivraison : 150 DA\n**Total : 1850 DA**\nAdresse : Cité 5 Juillet, bloc C n°7\nTéléphone : 0555987654\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 7406,
+        "completion_tokens": 101,
+        "latency_ms": 4398
+      }
+    },
+    {
+      "id": "o05",
+      "lang": "fr",
+      "modifications": [
+        "remove_ingredient"
+      ],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r2",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r2_vegetarienne",
+            "name": "Végétarienne",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [
+              "oignons"
+            ],
+            "supplements": [],
+            "unit_price": 850
+          }
+        ],
+        "free_items": [],
+        "phone": "0771203040",
+        "address": "15 rue des Martyrs, Al-Argob",
+        "pricing": {
+          "subtotal": 850,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1050
+        }
+      },
+      "expected": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_vegetarienne",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [
+              "oignons"
+            ],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0771203040",
+          "address_contains": [
+            "15",
+            "Al-Argob"
+          ]
+        },
+        "pricing": {
+          "subtotal": 850,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1050
+        }
+      },
+      "transcript": [
+        {
+          "user": "Je voudrais une Végétarienne en taille L.",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"vegetarienne\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "vegetarienne",
+              "size": "L",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Sans oignons s'il vous plaît.",
+          "model_output": "{\"actions\":[{\"type\":\"remove_ingredient\",\"line\":0,\"ingredient\":\"oignons\"}]}",
+          "actions": [
+            {
+              "type": "remove_ingredient",
+              "line": 0,
+              "ingredient": "oignons"
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Adresse : 15 rue des Martyrs, Al-Argob. Téléphone : 0771 20 30 40.",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"15 rue des Martyrs, Al-Argob\"},{\"type\":\"set_phone\",\"phone\":\"0771203040\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "15 rue des Martyrs, Al-Argob"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0771203040"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Le Four d'Or\n• 1 × Végétarienne (L), sans oignons : 850 DA\nSous-total : 850 DA\nLivraison : 200 DA\n**Total : 1050 DA**\nAdresse : 15 rue des Martyrs, Al-Argob\nTéléphone : 0771203040\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "Oui, je confirme.",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Le Four d'Or\n• 1 × Végétarienne (L), sans oignons : 850 DA\nSous-total : 850 DA\nLivraison : 200 DA\n**Total : 1050 DA**\nAdresse : 15 rue des Martyrs, Al-Argob\nTéléphone : 0771203040\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 7389,
+        "completion_tokens": 105,
+        "latency_ms": 4521
+      }
+    },
+    {
+      "id": "o06",
+      "lang": "arabizi",
+      "modifications": [
+        "remove_item"
+      ],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r3",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r3_burger",
+            "name": "Burger",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 1150
+          }
+        ],
+        "free_items": [],
+        "phone": "0662112233",
+        "address": "Cub, cité 200 logements.",
+        "pricing": {
+          "subtotal": 1150,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1250
+        }
+      },
+      "expected": {
+        "restaurant": "r3",
+        "items": [
+          {
+            "item_id": "r3_burger",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0662112233",
+          "address_contains": [
+            "Cub",
+            "200"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1150,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1250
+        }
+      },
+      "transcript": [
+        {
+          "user": "nheb Burger L w 2 soda 33cl",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"burger\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]},{\"type\":\"add_item\",\"item\":\"soda\",\"size\":\"33cl\",\"quantity\":2,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "burger",
+              "size": "L",
+              "quantity": 1
+            },
+            {
+              "type": "add_item",
+              "item": "soda",
+              "size": "33cl",
+              "quantity": 2
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "bessah nahhi les sodas, ma n7ebch",
+          "model_output": "{\"actions\":[{\"type\":\"remove_item\",\"line\":1},{\"type\":\"reject\"}]}",
+          "actions": [
+            {
+              "type": "remove_item",
+              "line": 1
+            },
+            {
+              "type": "reject"
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "adresse: Cub, cité 200 logements. tel 0662 11 22 33",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"Cub, cité 200 logements.\"},{\"type\":\"set_phone\",\"phone\":\"0662112233\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "Cub, cité 200 logements."
+            },
+            {
+              "type": "set_phone",
+              "phone": "0662112233"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Chélia\n• 1 × Burger (L) : 1150 DA\nSous-total : 1150 DA\nLivraison : 100 DA\n**Total : 1250 DA**\nAdresse : Cub, cité 200 logements.\nTéléphone : 0662112233\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "oui confirmi",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Pizza Chélia\n• 1 × Burger (L) : 1150 DA\nSous-total : 1150 DA\nLivraison : 100 DA\n**Total : 1250 DA**\nAdresse : Cub, cité 200 logements.\nTéléphone : 0662112233\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 7397,
+        "completion_tokens": 131,
+        "latency_ms": 5504
+      }
+    },
+    {
+      "id": "o07",
+      "lang": "mixed",
+      "modifications": [
+        "change_size"
+      ],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r1",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r1_poulet",
+            "name": "Poulet",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 950
+          }
+        ],
+        "free_items": [],
+        "phone": "0556445566",
+        "address": "30 rue de la Liberté, 5 Juillet",
+        "pricing": {
+          "subtotal": 950,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1100
+        }
+      },
+      "expected": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_poulet",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0556445566",
+          "address_contains": [
+            "30",
+            "Liberté"
+          ]
+        },
+        "pricing": {
+          "subtotal": 950,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1100
+        }
+      },
+      "transcript": [
+        {
+          "user": "salam, nheb une pizza Poulet M",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"poulet\",\"size\":\"M\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "poulet",
+              "size": "M",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "non finalement en L",
+          "model_output": "{\"actions\":[{\"type\":\"set_size\",\"line\":0,\"size\":\"L\"}]}",
+          "actions": [
+            {
+              "type": "set_size",
+              "line": 0,
+              "size": "L"
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "Livraison : 30 rue de la Liberté, 5 Juillet. Numéro 0556 44 55 66",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"30 rue de la Liberté, 5 Juillet\"},{\"type\":\"set_phone\",\"phone\":\"0556445566\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "30 rue de la Liberté, 5 Juillet"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0556445566"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Timgad\n• 1 × Poulet (L) : 950 DA\nSous-total : 950 DA\nLivraison : 150 DA\n**Total : 1100 DA**\nAdresse : 30 rue de la Liberté, 5 Juillet\nTéléphone : 0556445566\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "oui valide",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Pizza Timgad\n• 1 × Poulet (L) : 950 DA\nSous-total : 950 DA\nLivraison : 150 DA\n**Total : 1100 DA**\nAdresse : 30 rue de la Liberté, 5 Juillet\nTéléphone : 0556445566\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 7402,
+        "completion_tokens": 103,
+        "latency_ms": 4556
+      }
+    },
+    {
+      "id": "o08",
+      "lang": "fr",
+      "modifications": [],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 1,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r2",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r2_royale",
+            "name": "Royale",
+            "size": "S",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 1100
+          }
+        ],
+        "free_items": [],
+        "phone": "0772334455",
+        "address": "9 avenue de l'Indépendance, Al-Argob",
+        "pricing": {
+          "subtotal": 1100,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1300
+        }
+      },
+      "expected": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_royale",
+            "size": "S",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0772334455",
+          "address_contains": [
+            "9",
+            "Indépendance"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1100,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1300
+        }
+      },
+      "transcript": [
+        {
+          "user": "Je voudrais une pizza Chawarma Poulet en L et une Royale en S.",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"poulet_barbecue\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]},{\"type\":\"add_item\",\"item\":\"royale\",\"size\":\"S\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "poulet_barbecue",
+              "size": "L",
+              "quantity": 1
+            },
+            {
+              "type": "add_item",
+              "item": "royale",
+              "size": "S",
+              "quantity": 1
+            }
+          ],
+          "errors": [
+            {
+              "code": "ITEM_NOT_ON_MENU",
+              "detail": "'poulet_barbecue' is not on the menu of Le Four d'Or",
+              "item_id": "poulet_barbecue",
+              "restaurant": "r2",
+              "available_at": [],
+              "requested": "poulet_barbecue"
+            }
+          ],
+          "status": "MISSING_INFO",
+          "bot": "❌ « poulet_barbecue » n'est pas au menu de Le Four d'Or.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Adresse : 9 avenue de l'Indépendance, Al-Argob. Tel : 0772 33 44 55.",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"9 avenue de l'Indépendance, Al-Argob\"},{\"type\":\"set_phone\",\"phone\":\"0772334455\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "9 avenue de l'Indépendance, Al-Argob"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0772334455"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Le Four d'Or\n• 1 × Royale (S) : 1100 DA\nSous-total : 1100 DA\nLivraison : 200 DA\n**Total : 1300 DA**\nAdresse : 9 avenue de l'Indépendance, Al-Argob\nTéléphone : 0772334455\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "Oui, je confirme la commande.",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Le Four d'Or\n• 1 × Royale (S) : 1100 DA\nSous-total : 1100 DA\nLivraison : 200 DA\n**Total : 1300 DA**\nAdresse : 9 avenue de l'Indépendance, Al-Argob\nTéléphone : 0772334455\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5575,
+        "completion_tokens": 117,
+        "latency_ms": 5040
+      }
+    },
+    {
+      "id": "o09",
+      "lang": "arabizi",
+      "modifications": [],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 1,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r1",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r1_margherita",
+            "name": "Margherita",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 600
+          }
+        ],
+        "free_items": [],
+        "phone": "0557667788",
+        "address": "5 Juillet, cité 1000 logements bloc 3",
+        "pricing": {
+          "subtotal": 600,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 750
+        }
+      },
+      "expected": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_margherita",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0557667788",
+          "address_contains": [
+            "1000",
+            "bloc 3"
+          ]
+        },
+        "pricing": {
+          "subtotal": 600,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 750
+        }
+      },
+      "transcript": [
+        {
+          "user": "nheb Tacos w pizza Margherita L",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"Tacos\",\"size\":null,\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]},{\"type\":\"add_item\",\"item\":\"Margherita\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "Tacos",
+              "quantity": 1
+            },
+            {
+              "type": "add_item",
+              "item": "Margherita",
+              "size": "L",
+              "quantity": 1
+            }
+          ],
+          "errors": [
+            {
+              "code": "ITEM_NOT_ON_MENU",
+              "detail": "'Tacos' is not on the menu of Pizza Timgad",
+              "item_id": "Tacos",
+              "restaurant": "r1",
+              "available_at": [],
+              "requested": "Tacos"
+            }
+          ],
+          "status": "MISSING_INFO",
+          "bot": "❌ « Tacos » makanch f menu ta3 Pizza Timgad.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "adresse: 5 Juillet, cité 1000 logements bloc 3. tel 0557 66 77 88",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"5 Juillet, cité 1000 logements bloc 3\"},{\"type\":\"set_phone\",\"phone\":\"0557667788\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "5 Juillet, cité 1000 logements bloc 3"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0557667788"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Timgad\n• 1 × Margherita (L) : 600 DA\nSous-total : 600 DA\nLivraison : 150 DA\n**Total : 750 DA**\nAdresse : 5 Juillet, cité 1000 logements bloc 3\nTéléphone : 0557667788\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "oui confirmi",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Pizza Timgad\n• 1 × Margherita (L) : 600 DA\nSous-total : 600 DA\nLivraison : 150 DA\n**Total : 750 DA**\nAdresse : 5 Juillet, cité 1000 logements bloc 3\nTéléphone : 0557667788\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5587,
+        "completion_tokens": 117,
+        "latency_ms": 5057
+      }
+    },
+    {
+      "id": "o10",
+      "lang": "fr",
+      "modifications": [],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r3",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r3_quatre_fromages",
+            "name": "Quatre Fromages",
+            "size": "M",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 900
+          }
+        ],
+        "free_items": [],
+        "phone": "0663556677",
+        "address": "Cub, 18 rue Boumaaraf",
+        "pricing": {
+          "subtotal": 1800,
+          "discount": 0,
+          "delivery_fee": 0,
+          "total": 1800
+        }
+      },
+      "expected": {
+        "restaurant": "r3",
+        "items": [
+          {
+            "item_id": "r3_quatre_fromages",
+            "size": "M",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0663556677",
+          "address_contains": [
+            "Cub",
+            "18"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1800,
+          "discount": 0,
+          "delivery_fee": 0,
+          "total": 1800
+        }
+      },
+      "transcript": [
+        {
+          "user": "Bonjour, 2 pizzas Quatre Fromages en M s'il vous plaît.",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"quatre_fromages\",\"size\":\"M\",\"quantity\":2,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "quatre_fromages",
+              "size": "M",
+              "quantity": 2
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Livraison à Cub, 18 rue Boumaaraf. Tél : 0663 55 66 77.",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"Cub, 18 rue Boumaaraf\"},{\"type\":\"set_phone\",\"phone\":\"0663556677\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "Cub, 18 rue Boumaaraf"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0663556677"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Chélia\n• 2 × Quatre Fromages (M) : 1800 DA\nSous-total : 1800 DA\nLivraison : 0 DA\n**Total : 1800 DA**\nAdresse : Cub, 18 rue Boumaaraf\nTéléphone : 0663556677\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "Oui, c'est confirmé.",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Pizza Chélia\n• 2 × Quatre Fromages (M) : 1800 DA\nSous-total : 1800 DA\nLivraison : 0 DA\n**Total : 1800 DA**\nAdresse : Cub, 18 rue Boumaaraf\nTéléphone : 0663556677\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5537,
+        "completion_tokens": 85,
+        "latency_ms": 3909
+      }
+    },
+    {
+      "id": "o11",
+      "lang": "fr",
+      "modifications": [],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r2",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r2_royale",
+            "name": "Royale",
+            "size": "M",
+            "quantity": 3,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 1550
+          },
+          {
+            "line": 1,
+            "item_id": "r2_soda",
+            "name": "Soda (Coca-Cola, Fanta ou Sprite)",
+            "size": "1.5L",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 280
+          }
+        ],
+        "free_items": [],
+        "phone": "0773121212",
+        "address": "40 rue Hamla, Al-Argob",
+        "pricing": {
+          "subtotal": 5210,
+          "discount": 521,
+          "delivery_fee": 0,
+          "total": 4689
+        }
+      },
+      "expected": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_royale",
+            "size": "M",
+            "quantity": 3,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r2_soda",
+            "size": "1.5L",
+            "quantity": 2,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0773121212",
+          "address_contains": [
+            "40",
+            "Hamla"
+          ]
+        },
+        "pricing": {
+          "subtotal": 5210,
+          "discount": 521,
+          "delivery_fee": 0,
+          "total": 4689
+        }
+      },
+      "transcript": [
+        {
+          "user": "Bonjour, je commande 3 pizzas Royale en M et 2 sodas de 1.5L.",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"royale\",\"size\":\"M\",\"quantity\":3,\"removed_ingredients\":[],\"supplements\":[]},{\"type\":\"add_item\",\"item\":\"soda\",\"size\":\"1.5L\",\"quantity\":2,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "royale",
+              "size": "M",
+              "quantity": 3
+            },
+            {
+              "type": "add_item",
+              "item": "soda",
+              "size": "1.5L",
+              "quantity": 2
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Adresse : 40 rue Hamla, Al-Argob. Mon numéro est le 0773 12 12 12.",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"40 rue Hamla, Al-Argob\"},{\"type\":\"set_phone\",\"phone\":\"0773121212\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "40 rue Hamla, Al-Argob"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0773121212"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Le Four d'Or\n• 3 × Royale (M) : 4650 DA\n• 2 × Soda (Coca-Cola, Fanta ou Sprite) (1.5L) : 560 DA\nSous-total : 5210 DA\nRemise : -521 DA\nLivraison : 0 DA\n**Total : 4689 DA**\nAdresse : 40 rue Hamla, Al-Argob\nTéléphone : 0773121212\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "Oui, je confirme.",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Le Four d'Or\n• 3 × Royale (M) : 4650 DA\n• 2 × Soda (Coca-Cola, Fanta ou Sprite) (1.5L) : 560 DA\nSous-total : 5210 DA\nRemise : -521 DA\nLivraison : 0 DA\n**Total : 4689 DA**\nAdresse : 40 rue Hamla, Al-Argob\nTéléphone : 0773121212\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5674,
+        "completion_tokens": 113,
+        "latency_ms": 5040
+      }
+    },
+    {
+      "id": "o12",
+      "lang": "ar",
+      "modifications": [],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r1",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r1_poulet",
+            "name": "Poulet",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 950
+          },
+          {
+            "line": 1,
+            "item_id": "r1_reine",
+            "name": "Reine",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 900
+          }
+        ],
+        "free_items": [
+          {
+            "item_id": "r1_soda",
+            "size": "33cl",
+            "quantity": 2
+          }
+        ],
+        "phone": "0558990011",
+        "address": "5 جويلية، حي 500 مسكن",
+        "pricing": {
+          "subtotal": 1850,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 2000
+        }
+      },
+      "expected": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_poulet",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r1_reine",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [
+          {
+            "item_id": "r1_soda",
+            "size": "33cl",
+            "quantity": 2
+          }
+        ],
+        "customer": {
+          "phone": "0558990011",
+          "address_contains": [
+            "500"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1850,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 2000
+        }
+      },
+      "transcript": [
+        {
+          "user": "نحب بيتزا بولي L وبيتزا رين L",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"poulet\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]},{\"type\":\"add_item\",\"item\":\"reine\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}] }",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "poulet",
+              "size": "L",
+              "quantity": 1
+            },
+            {
+              "type": "add_item",
+              "item": "reine",
+              "size": "L",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "تم التسجيل.\n\nأعطيني عنوان التوصيل.\n\nأعطيني رقم الهاتف."
+        },
+        {
+          "user": "العنوان: 5 جويلية، حي 500 مسكن. الهاتف 0558 99 00 11",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"5 جويلية، حي 500 مسكن\"},{\"type\":\"set_phone\",\"phone\":\"0558990011\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "5 جويلية، حي 500 مسكن"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0558990011"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "تم التسجيل.\n\nملخص الطلب: Pizza Timgad\n• 1 × Poulet (L) : 950 DA\n• 1 × Reine (L) : 900 DA\n• مجاناً : 2 × Soda (Coca-Cola, Fanta ou Sprite) (33cl)\nالمجموع الفرعي : 1850 DA\nالتوصيل : 150 DA\n**المجموع : 2000 DA**\nالعنوان : 5 جويلية، حي 500 مسكن\nالهاتف : 0558990011\n\nتأكد الطلب؟ (إيه / لا)"
+        },
+        {
+          "user": "إيه، أكد",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "ملخص الطلب: Pizza Timgad\n• 1 × Poulet (L) : 950 DA\n• 1 × Reine (L) : 900 DA\n• مجاناً : 2 × Soda (Coca-Cola, Fanta ou Sprite) (33cl)\nالمجموع الفرعي : 1850 DA\nالتوصيل : 150 DA\n**المجموع : 2000 DA**\nالعنوان : 5 جويلية، حي 500 مسكن\nالهاتف : 0558990011\n✅ تم تأكيد الطلب! مدة التوصيل: 30-45 دقيقة."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5696,
+        "completion_tokens": 115,
+        "latency_ms": 5141
+      }
+    },
+    {
+      "id": "o13",
+      "lang": "mixed",
+      "modifications": [
+        "add_supplement"
+      ],
+      "exact": false,
+      "differences": [
+        "items",
+        "pricing"
+      ],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r3",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r3_merguez",
+            "name": "Merguez",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [
+              "r3_extra_fromage"
+            ],
+            "unit_price": 1110
+          }
+        ],
+        "free_items": [],
+        "phone": "0664789012",
+        "address": "Cub, rue des Frères Kaci n°5.",
+        "pricing": {
+          "subtotal": 1110,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1210
+        }
+      },
+      "expected": {
+        "restaurant": "r3",
+        "items": [
+          {
+            "item_id": "r3_merguez",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [
+              "r3_extra_fromage",
+              "r3_olives"
+            ]
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0664789012",
+          "address_contains": [
+            "Cub",
+            "5"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1180,
+          "discount": 0,
+          "delivery_fee": 100,
+          "total": 1280
+        }
+      },
+      "transcript": [
+        {
+          "user": "Une pizza Merguez en L avec supplément fromage",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"merguez\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[\"extra_fromage\"]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "merguez",
+              "size": "L",
+              "quantity": 1,
+              "supplements": [
+                "extra_fromage"
+              ]
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "ajoute aussi des olives dessus",
+          "model_output": "{\"actions\":[{\"type\":\"add_ingredient\",\"line\":0,\"ingredient\":\"olives\"}]}",
+          "actions": [],
+          "errors": [
+            {
+              "code": "BAD_ACTION",
+              "detail": "{'type': 'add_ingredient', 'line': 0, 'ingredient': 'olives'}: Input should be 'set_restaurant', 'add_item', 'set_quantity', 'set_size', 'remove_item', 'remove_ingredient', 'restore_ingredient', 'add_supplement', 'remove_supplement', 'set_address', 'set_phone', 'confirm', 'reject', 'question' or 'none'"
+            }
+          ],
+          "status": "MISSING_INFO",
+          "bot": "Quelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "adresse : Cub, rue des Frères Kaci n°5. tel 0664 78 90 12",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"Cub, rue des Frères Kaci n°5.\"},{\"type\":\"set_phone\",\"phone\":\"0664789012\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "Cub, rue des Frères Kaci n°5."
+            },
+            {
+              "type": "set_phone",
+              "phone": "0664789012"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Chélia\n• 1 × Merguez (L), + Supplément fromage : 1110 DA\nSous-total : 1110 DA\nLivraison : 100 DA\n**Total : 1210 DA**\nAdresse : Cub, rue des Frères Kaci n°5.\nTéléphone : 0664789012\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "oui confirme",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Pizza Chélia\n• 1 × Merguez (L), + Supplément fromage : 1110 DA\nSous-total : 1110 DA\nLivraison : 100 DA\n**Total : 1210 DA**\nAdresse : Cub, rue des Frères Kaci n°5.\nTéléphone : 0664789012\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 7364,
+        "completion_tokens": 110,
+        "latency_ms": 4831
+      }
+    },
+    {
+      "id": "o14",
+      "lang": "fr",
+      "modifications": [
+        "remove_ingredient",
+        "add_item"
+      ],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 0,
+      "refused": true,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r1",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r1_vegetarienne",
+            "name": "Végétarienne",
+            "size": "M",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 550
+          },
+          {
+            "line": 1,
+            "item_id": "r1_margherita",
+            "name": "Margherita",
+            "size": "M",
+            "quantity": 1,
+            "removed_ingredients": [
+              "olives"
+            ],
+            "supplements": [],
+            "unit_price": 450
+          },
+          {
+            "line": 2,
+            "item_id": "r1_tiramisu",
+            "name": "Tiramisu",
+            "size": "portion",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 250
+          }
+        ],
+        "free_items": [],
+        "phone": "0559102030",
+        "address": "12 rue Ibn Khaldoun, 5 Juillet",
+        "pricing": {
+          "subtotal": 1250,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1400
+        }
+      },
+      "expected": {
+        "restaurant": "r1",
+        "items": [
+          {
+            "item_id": "r1_vegetarienne",
+            "size": "M",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r1_margherita",
+            "size": "M",
+            "quantity": 1,
+            "removed_ingredients": [
+              "olives"
+            ],
+            "supplements": []
+          },
+          {
+            "item_id": "r1_tiramisu",
+            "size": "portion",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0559102030",
+          "address_contains": [
+            "12",
+            "Khaldoun"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1250,
+          "discount": 0,
+          "delivery_fee": 150,
+          "total": 1400
+        }
+      },
+      "transcript": [
+        {
+          "user": "Je voudrais 1 Végétarienne M et 1 Margherita M.",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"vegetarienne\",\"size\":\"M\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]},{\"type\":\"add_item\",\"item\":\"margherita\",\"size\":\"M\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "vegetarienne",
+              "size": "M",
+              "quantity": 1
+            },
+            {
+              "type": "add_item",
+              "item": "margherita",
+              "size": "M",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Sans olives sur la Margherita.",
+          "model_output": "{\"actions\":[{\"type\":\"remove_ingredient\",\"line\":1,\"ingredient\":\"olives\"}]}",
+          "actions": [
+            {
+              "type": "remove_ingredient",
+              "line": 1,
+              "ingredient": "olives"
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Ajoutez aussi un tiramisu.",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"tiramisu\",\"size\":null,\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "tiramisu",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "C'est noté.\n\nQuelle est votre adresse de livraison ?\n\nQuel est votre numéro de téléphone ?"
+        },
+        {
+          "user": "Adresse : 12 rue Ibn Khaldoun, 5 Juillet. Tél : 0559 10 20 30.",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"12 rue Ibn Khaldoun, 5 Juillet\"},{\"type\":\"set_phone\",\"phone\":\"0559102030\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "12 rue Ibn Khaldoun, 5 Juillet"
+            },
+            {
+              "type": "set_phone",
+              "phone": "0559102030"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Pizza Timgad\n• 1 × Végétarienne (M) : 550 DA\n• 1 × Margherita (M), sans olives : 450 DA\n• 1 × Tiramisu (portion) : 250 DA\nSous-total : 1250 DA\nLivraison : 150 DA\n**Total : 1400 DA**\nAdresse : 12 rue Ibn Khaldoun, 5 Juillet\nTéléphone : 0559102030\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "Oui, je confirme.",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Pizza Timgad\n• 1 × Végétarienne (M) : 550 DA\n• 1 × Margherita (M), sans olives : 450 DA\n• 1 × Tiramisu (portion) : 250 DA\nSous-total : 1250 DA\nLivraison : 150 DA\n**Total : 1400 DA**\nAdresse : 12 rue Ibn Khaldoun, 5 Juillet\nTéléphone : 0559102030\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 9547,
+        "completion_tokens": 168,
+        "latency_ms": 7061
+      }
+    },
+    {
+      "id": "o15",
+      "lang": "arabizi",
+      "modifications": [
+        "change_size"
+      ],
+      "exact": true,
+      "differences": [],
+      "refusals_expected": 1,
+      "refused": false,
+      "extra_confirm_used": false,
+      "final": {
+        "status": "CONFIRMED",
+        "restaurant": "r2",
+        "items": [
+          {
+            "line": 0,
+            "item_id": "r2_pepperoni",
+            "name": "Pepperoni",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 1100
+          },
+          {
+            "line": 1,
+            "item_id": "r2_soda",
+            "name": "Soda (Coca-Cola, Fanta ou Sprite)",
+            "size": "1.5L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": [],
+            "unit_price": 280
+          }
+        ],
+        "free_items": [],
+        "phone": "0774567890",
+        "address": "Al-Argob, rue 11 Décembre n°3.",
+        "pricing": {
+          "subtotal": 1380,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1580
+        }
+      },
+      "expected": {
+        "restaurant": "r2",
+        "items": [
+          {
+            "item_id": "r2_pepperoni",
+            "size": "L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          },
+          {
+            "item_id": "r2_soda",
+            "size": "1.5L",
+            "quantity": 1,
+            "removed_ingredients": [],
+            "supplements": []
+          }
+        ],
+        "free_items": [],
+        "customer": {
+          "phone": "0774567890",
+          "address_contains": [
+            "Argob",
+            "3"
+          ]
+        },
+        "pricing": {
+          "subtotal": 1380,
+          "discount": 0,
+          "delivery_fee": 200,
+          "total": 1580
+        }
+      },
+      "transcript": [
+        {
+          "user": "nheb pizza Pepperoni L w soda 2L",
+          "model_output": "{\"actions\":[{\"type\":\"add_item\",\"item\":\"pepperoni\",\"size\":\"L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]},{\"type\":\"add_item\",\"item\":\"soda\",\"size\":\"1L\",\"quantity\":2,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "add_item",
+              "item": "pepperoni",
+              "size": "L",
+              "quantity": 1
+            },
+            {
+              "type": "add_item",
+              "item": "soda",
+              "size": "1L",
+              "quantity": 2
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "soda 2L ma kaynach ? ok 3tini 1.5L",
+          "model_output": "{\"actions\":[{\"type\":\"remove_item\",\"line\":1,\"size\":\"1.5L\"},{\"type\":\"add_item\",\"item\":\"soda\",\"size\":\"1.5L\",\"quantity\":1,\"removed_ingredients\":[],\"supplements\":[]}]}",
+          "actions": [
+            {
+              "type": "remove_item",
+              "line": 1,
+              "size": "1.5L"
+            },
+            {
+              "type": "add_item",
+              "item": "soda",
+              "size": "1.5L",
+              "quantity": 1
+            }
+          ],
+          "errors": [],
+          "status": "MISSING_INFO",
+          "bot": "Sahit, tsejlet.\n\n3tini l'adresse ta3 livraison.\n\n3tini numéro ta3 téléphone."
+        },
+        {
+          "user": "adresse: Al-Argob, rue 11 Décembre n°3. tel 0774 56 78 90",
+          "model_output": "{\"actions\":[{\"type\":\"set_address\",\"address\":\"Al-Argob, rue 11 Décembre n°3.\"},{\"type\":\"set_phone\",\"phone\":\"0774567890\"}]}",
+          "actions": [
+            {
+              "type": "set_address",
+              "address": "Al-Argob, rue 11 Décembre n°3."
+            },
+            {
+              "type": "set_phone",
+              "phone": "0774567890"
+            }
+          ],
+          "errors": [],
+          "status": "RECAP",
+          "bot": "C'est noté.\n\nRécapitulatif : Le Four d'Or\n• 1 × Pepperoni (L) : 1100 DA\n• 1 × Soda (Coca-Cola, Fanta ou Sprite) (1.5L) : 280 DA\nSous-total : 1380 DA\nLivraison : 200 DA\n**Total : 1580 DA**\nAdresse : Al-Argob, rue 11 Décembre n°3.\nTéléphone : 0774567890\n\nVous confirmez ? (oui / non)"
+        },
+        {
+          "user": "oui confirmi",
+          "model_output": "{\"actions\":[{\"type\":\"confirm\"}]}",
+          "actions": [
+            {
+              "type": "confirm"
+            }
+          ],
+          "errors": [],
+          "status": "CONFIRMED",
+          "bot": "Récapitulatif : Le Four d'Or\n• 1 × Pepperoni (L) : 1100 DA\n• 1 × Soda (Coca-Cola, Fanta ou Sprite) (1.5L) : 280 DA\nSous-total : 1380 DA\nLivraison : 200 DA\n**Total : 1580 DA**\nAdresse : Al-Argob, rue 11 Décembre n°3.\nTéléphone : 0774567890\n✅ Commande confirmée ! Livraison estimée : 30-45 min."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 7549,
+        "completion_tokens": 169,
+        "latency_ms": 6939
+      }
+    }
+  ],
+  "summary": {
+    "qa": {
+      "rag": {
+        "total": 15,
+        "correct": 10,
+        "ungraded": 0,
+        "graded_by": {
+          "judge": 13,
+          "manual": 2
+        },
+        "auto_pass": 9,
+        "auto_undecidable": 1,
+        "judge_auto_disagreements": [
+          "q11"
+        ],
+        "invented_prices": 0,
+        "mean_prompt_tokens": 787.87,
+        "mean_completion_tokens": 26.47,
+        "mean_latency_s": 1.05
+      },
+      "full": {
+        "total": 15,
+        "correct": 11,
+        "ungraded": 0,
+        "graded_by": {
+          "judge": 15
+        },
+        "auto_pass": 10,
+        "auto_undecidable": 1,
+        "judge_auto_disagreements": [],
+        "invented_prices": 0,
+        "mean_prompt_tokens": 7102.47,
+        "mean_completion_tokens": 27.93,
+        "mean_latency_s": 1.15
+      }
+    },
+    "orders": {
+      "total": 15,
+      "exact": 14,
+      "with_modification": "6/7",
+      "refusals_made": "2/3",
+      "by_language": {
+        "ar": "2/2",
+        "arabizi": "4/4",
+        "fr": "6/6",
+        "mixed": "2/3"
+      }
+    }
+  }
+}

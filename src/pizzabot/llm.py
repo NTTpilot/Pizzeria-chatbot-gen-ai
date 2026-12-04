@@ -25,6 +25,7 @@ class LLMResponse:
     latency_s: float = 0.0
 
 
+# Handles post json.
 def post_json(url: str, payload: dict, headers: Optional[Dict[str, str]] = None,
               timeout: int = 600, retries: int = 6) -> dict:
     body = json.dumps(payload).encode("utf-8")
@@ -35,7 +36,7 @@ def post_json(url: str, payload: dict, headers: Optional[Dict[str, str]] = None,
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and attempt < retries:  # rate limit / transient
+            if e.code in (429, 500, 502, 503) and attempt < retries:
                 try:
                     wait = float(e.headers.get("retry-after"))
                 except (TypeError, ValueError):
@@ -52,10 +53,12 @@ def post_json(url: str, payload: dict, headers: Optional[Dict[str, str]] = None,
 class OllamaClient:
     backend = "ollama"
 
+    # Initializes a new OllamaClient instance.
     def __init__(self, model: str = DEFAULT_MODEL, host: str = "http://localhost:11434", num_ctx: int = 16384):
-        # num_ctx matters: Ollama's small default window would silently truncate the full-menu baseline.
+
         self.model, self.host, self.num_ctx = model, host.rstrip("/"), num_ctx
 
+    # Handles chat.
     def chat(self, messages: List[dict], json_mode: bool = False, max_tokens: int = 800) -> LLMResponse:
         payload = {"model": self.model, "messages": messages, "stream": False,
                    "options": {"temperature": 0, "seed": 42, "num_ctx": self.num_ctx, "num_predict": max_tokens}}
@@ -72,9 +75,11 @@ class OllamaClient:
 class OpenAICompatClient:
     backend = "openai"
 
+    # Initializes a new OpenAICompatClient instance.
     def __init__(self, model: str, base_url: str, api_key: str = ""):
         self.model, self.base_url, self.api_key = model, base_url.rstrip("/"), api_key
 
+    # Handles chat.
     def chat(self, messages: List[dict], json_mode: bool = False, max_tokens: int = 800) -> LLMResponse:
         payload = {"model": self.model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
         if json_mode:
@@ -90,6 +95,7 @@ class OpenAICompatClient:
         return LLMResponse(text, u.get("prompt_tokens"), u.get("completion_tokens"), time.perf_counter() - t)
 
 
+# Creates or computes llm.
 def make_llm(model: Optional[str] = None, backend: Optional[str] = None):
     backend = (backend or os.environ.get("LLM_BACKEND", "ollama")).lower()
     model = model or os.environ.get("LLM_MODEL")
@@ -104,6 +110,7 @@ def make_llm(model: Optional[str] = None, backend: Optional[str] = None):
     raise LLMError(f"Unknown LLM_BACKEND '{backend}' (use 'ollama' or 'openai')")
 
 
+# First JSON object found in a model reply (tolerates code fences, <think> blocks and chatter).
 def parse_json_object(text: str) -> Optional[dict]:
     """First JSON object found in a model reply (tolerates code fences, <think> blocks and chatter)."""
     t = text or ""

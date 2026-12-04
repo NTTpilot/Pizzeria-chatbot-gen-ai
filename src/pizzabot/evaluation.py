@@ -23,20 +23,24 @@ _DENIAL = ["pas", "non", "aucun", "makanch", "makach", "ma kanch", "makayen", "m
            "not", "no", "لا", "ليس", "ماكانش", "مكانش", "ما كاينش", "غير موجود", "غير متوفر", "je ne sais pas", "ma n3rafch"]
 
 
+# Retrieves or resolves tests.
 def load_tests(name: str) -> list:
     return json.loads((ROOT / "tests" / name).read_text(encoding="utf-8"))
 
 
+# SHA-256 ignoring Windows/Unix line endings.
 def file_hash(path: Path) -> str:
     """SHA-256 ignoring Windows/Unix line endings."""
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+# Provides the internal canon helper.
 def _canon(text: str) -> str:
     t = normalize(text).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
-    return re.sub(r"(?<=\d)[   .,](?=\d{3}(?!\d))", "", t)  # "2 000" -> "2000"
+    return re.sub(r"(?<=\d)[   .,](?=\d{3}(?!\d))", "", t)
 
 
+# Handles contains fact.
 def contains_fact(text: str, fact: str) -> bool:
     f, t = _canon(fact), _canon(text)
     if f.isdigit():
@@ -44,6 +48,7 @@ def contains_fact(text: str, fact: str) -> bool:
     return f in t
 
 
+# True / False from the automatic rules, None when only a human or a judge can tell.
 def auto_check(q: dict, answer: str) -> Optional[bool]:
     """True / False from the automatic rules, None when only a human or a judge can tell."""
     if q["out_of_corpus"]:
@@ -57,6 +62,7 @@ def auto_check(q: dict, answer: str) -> Optional[bool]:
     return all(contains_fact(answer, f) for f in q["must_contain"])
 
 
+# Handles judge answer.
 def judge_answer(judge_llm, q: dict, answer: str) -> Optional[dict]:
     r = judge_llm.chat([{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content":
                        f"QUESTION: {q['question']}\nEXPECTED: {q['expected_answer']}\nANSWER: {answer}"}],
@@ -67,14 +73,16 @@ def judge_answer(judge_llm, q: dict, answer: str) -> Optional[dict]:
     return {"correct": obj["correct"], "reason": str(obj.get("reason", ""))}
 
 
+# Answers key.
 def answer_key(answer: str) -> str:
     return hashlib.sha256(answer.encode("utf-8")).hexdigest()[:10]
 
 
+# Runs questions.
 def run_questions(llm, retriever, mode: str, judge_llm=None, log=print) -> List[dict]:
     rows = []
     for q in load_tests("questions.json"):
-        r = answer_question(q["question"], llm, mode, retriever)  # the test's `restaurant` field is NOT given
+        r = answer_question(q["question"], llm, mode, retriever)
         facts_in_context = [f for f in q["must_contain"] if not contains_fact(r.context, f)]
         rows.append(dict(
             id=q["id"], lang=q["lang"], mode=mode, question=q["question"], expected=q["expected_answer"],
@@ -87,6 +95,7 @@ def run_questions(llm, retriever, mode: str, judge_llm=None, log=print) -> List[
     return rows
 
 
+# (correct?, source). A human grade wins over the judge, the judge over the automatic rule.
 def verdict(row: dict, manual: dict):
     """(correct?, source). A human grade wins over the judge, the judge over the automatic rule."""
     key = (row["mode"], row["id"], row["answer_key"])
@@ -97,6 +106,7 @@ def verdict(row: dict, manual: dict):
     return row["auto"], "auto"
 
 
+# Handles summarize questions.
 def summarize_questions(rows: List[dict], manual: Optional[dict] = None) -> dict:
     manual = manual or {}
     v = [verdict(r, manual) for r in rows]
@@ -112,10 +122,12 @@ def summarize_questions(rows: List[dict], manual: Optional[dict] = None) -> dict
         mean_latency_s=mean("latency_s"))
 
 
+# Provides the internal line key helper.
 def _line_key(l: dict):
     return (l["item_id"], l["size"], l["quantity"], tuple(sorted(l["removed_ingredients"])), tuple(sorted(l["supplements"])))
 
 
+# Differences between the final order state and the expected ticket ([] = exact order).
 def compare_ticket(expected: dict, order: dict) -> List[str]:
     """Differences between the final order state and the expected ticket ([] = exact order)."""
     exp, got = expected["ticket"], order
@@ -143,6 +155,7 @@ def compare_ticket(expected: dict, order: dict) -> List[str]:
     return diff
 
 
+# Runs conversation.
 def run_conversation(llm, retriever, case: dict) -> dict:
     bot = Bot(llm, retriever, restaurant=case["restaurant"], day=case["context"]["day"])
     transcript, errors, usage = [], [], Counter()
@@ -157,7 +170,7 @@ def run_conversation(llm, retriever, case: dict) -> dict:
         usage["latency_ms"] += int(r.latency_s * 1000)
         i += 1
         if i == len(case["turns"]) and bot.session.status.value != "CONFIRMED" and len(turns) == len(case["turns"]):
-            turns.append(CONFIRM_NUDGE)  # at most one extra "yes"
+            turns.append(CONFIRM_NUDGE)
     snap = bot.session.snapshot()
     final = dict(status=snap["status"], restaurant=snap["restaurant"], items=snap["lines"], free_items=snap["free_items"],
                  phone=snap["phone"], address=snap["address"], pricing=snap["pricing"])
@@ -170,6 +183,7 @@ def run_conversation(llm, retriever, case: dict) -> dict:
                 transcript=transcript, usage=dict(usage))
 
 
+# Runs orders.
 def run_orders(llm, retriever, log=print) -> List[dict]:
     rows = []
     for case in load_tests("orders.json"):
@@ -178,6 +192,7 @@ def run_orders(llm, retriever, log=print) -> List[dict]:
     return rows
 
 
+# Handles summarize orders.
 def summarize_orders(rows: List[dict]) -> dict:
     mods = [r for r in rows if r["modifications"]]
     ref = [r for r in rows if r["refusals_expected"]]

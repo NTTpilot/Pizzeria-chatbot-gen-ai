@@ -92,6 +92,7 @@ T: Dict[str, Dict[str, str]] = {
 }
 
 
+# Handles error line.
 def error_line(lang: str, e: OrderError, rid) -> str:
     t, d = T[lang], e.details
     resto = get_restaurant(rid) if rid else None
@@ -108,6 +109,7 @@ def error_line(lang: str, e: OrderError, rid) -> str:
     return text
 
 
+# Handles ticket text.
 def ticket_text(lang: str, ticket) -> str:
     t, rid = T[lang], ticket.restaurant
     out: List[str] = [f"{t['recap']} {get_restaurant(rid)['name']}"]
@@ -132,6 +134,7 @@ def ticket_text(lang: str, ticket) -> str:
     return "\n".join(out)
 
 
+# What to say about the order's current state (the one or two next questions, or the recap).
 def next_step(lang: str, session) -> List[str]:
     """What to say about the order's current state (the one or two next questions, or the recap)."""
     t = T[lang]
@@ -140,7 +143,7 @@ def next_step(lang: str, session) -> List[str]:
         names = ", ".join(r["name"] for r in load_restaurants().values())
         return [t["choose_resto"].format(list=names)]
     if session.status.value == "RECAP":
-        return [ticket_text(lang, session.recap()), t["confirm?"]]  # recap() marks this version as seen
+        return [ticket_text(lang, session.recap()), t["confirm?"]]
     out = []
     for m in session.missing_fields():
         if m.field == "items":

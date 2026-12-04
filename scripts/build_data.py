@@ -2,10 +2,12 @@
 Data is FICTIONAL (drafted with AI assistance, checked by hand - declare in README)."""
 import json, os, re, re
 
+# Handles r50.
 def r50(x): return int(x / 50 + 0.5) * 50
+# Handles r10.
 def r10(x): return int(x / 10 + 0.5) * 10
 
-# ---------- allergen derivation from ingredients ----------
+
 ALLERGEN_KEYWORDS = {
     "milk": ["mozzarella", "emmental", "chèvre", "bleu", "crème", "cheddar", "mascarpone", "beurre", "lait"],
     "fish": ["thon", "anchois"],
@@ -15,14 +17,15 @@ ALLERGEN_KEYWORDS = {
     "gluten": ["pâte", "pané", "makroud", "pain", "semoule", "biscuit", "farine"],
     "nuts": ["noix", "amandes"],
 }
+# Handles allergens.
 def allergens(ings, dough=True):
     out = set(["gluten"]) if dough else set()
     for a, kws in ALLERGEN_KEYWORDS.items():
-        if any(re.search(r"\b" + re.escape(k), i) for i in ings for k in kws):  # word-start match: "boeuf" must not match "oeuf"
+        if any(re.search(r"\b" + re.escape(k), i) for i in ings for k in kws):
             out.add(a)
     return sorted(out)
 
-# ---------- pizza catalogue (base prices S/M/L in DA, before restaurant factor) ----------
+
 SHARED = [
  ("margherita", "Margherita", ["sauce tomate","mozzarella","origan","olives"], (300,450,600)),
  ("vegetarienne", "Végétarienne", ["sauce tomate","mozzarella","poivrons","champignons","oignons","olives","maïs"], (400,550,750)),
@@ -45,7 +48,7 @@ UNIQUE = {
         ("burger","Burger",["sauce burger","mozzarella","steak haché","cheddar","oignons","cornichons"],(600,850,1100))],
 }
 
-# ---------- non-pizza items: (key, name, category, ingredients, {size: (r1,r2,r3)}) ----------
+
 DRINKS = [
  ("soda","Soda (Coca-Cola, Fanta ou Sprite)",{"33cl":(100,120,100),"1L":(200,220,200),"1.5L":(250,280,250)}),
  ("selecto","Hamoud Boualem Selecto",{"33cl":(100,120,100),"1L":(180,200,180)}),
@@ -81,6 +84,7 @@ RESTOS = {
             promos=[dict(id="r3_jeudi_livraison", days=["jeudi"], description="Le jeudi : livraison gratuite, sans minimum d'achat.")]),
 }
 
+# Handles build.
 def build(rid, R):
     f, i = R["factor"], R["idx"]
     items = []

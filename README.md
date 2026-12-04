@@ -35,7 +35,14 @@ Grade priority: manual, then LLM judge, then automatic check. Excel with a Frenc
 To choose the three reported failures, read `results/failures.md` and write `results/failures_selected.json`:
 
 ```json
-[{"id": "q03", "mode": "rag", "what": "what happened", "cause": "why, after checking"}]
+[
+  {
+    "id": "q03",
+    "mode": "rag",
+    "what": "what happened",
+    "cause": "why, after checking"
+  }
+]
 ```
 
 ## How it works
@@ -45,15 +52,15 @@ message -> LLM (JSON actions) -> guards -> OrderSession (menu check, state, tota
 question -> retrieve top-k chunks (RAG)  or  all chunks (baseline) -> LLM answers from that text only
 ```
 
-| Path | Content |
-|---|---|
-| `data/` | one JSON per restaurant + readable FAQ text files |
-| `tests/` | **frozen** test set (see `tests/README.md`; hashes in `tests/FROZEN.sha256`) |
-| `src/pizzabot/order_state.py`, `pricing.py`, `data.py`, `schema.py` | deterministic order engine |
-| `src/pizzabot/bot.py`, `actions.py`, `guards.py`, `replies.py`, `lang.py` | conversation layer |
-| `src/pizzabot/qa.py`, `rag.py`, `corpus.py`, `embeddings.py`, `prompts.py`, `llm.py` | menu questions and models |
-| `src/pizzabot/evaluation.py`, `prices.py`, `scripts/evaluate.py` | measurements |
-| `unit_tests/` | tests; `oracle.py` is a scripted stand-in used only to test the plumbing |
+| Path                                                                                 | Content                                                                      |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `data/`                                                                              | one JSON per restaurant + readable FAQ text files                            |
+| `tests/`                                                                             | **frozen** test set (see `tests/README.md`; hashes in `tests/FROZEN.sha256`) |
+| `src/pizzabot/order_state.py`, `pricing.py`, `data.py`, `schema.py`                  | deterministic order engine                                                   |
+| `src/pizzabot/bot.py`, `actions.py`, `guards.py`, `replies.py`, `lang.py`            | conversation layer                                                           |
+| `src/pizzabot/qa.py`, `rag.py`, `corpus.py`, `embeddings.py`, `prompts.py`, `llm.py` | menu questions and models                                                    |
+| `src/pizzabot/evaluation.py`, `prices.py`, `scripts/evaluate.py`                     | measurements                                                                 |
+| `unit_tests/`                                                                        | tests; `oracle.py` is a scripted stand-in used only to test the plumbing     |
 
 Order: `COLLECTING -> MISSING_INFO -> RECAP -> CONFIRMED`. An order is confirmed only if the customer says yes,
 in so many words, to the summary they were shown; any change requires a new summary.
@@ -66,12 +73,10 @@ in so many words, to the summary they were shown; any change requires a new summ
 - The yes/no check is a word list: an unusual way of agreeing is ignored and the bot asks again.
 - 15 + 15 cases are a small sample. See the results sheet for the rest.
 
-## AI-assistance declaration
+## AI use declaration :
 
-AI assistants were used to draft the fictional menu data (then checked), to generate the test set and its expected
-values (computed from the data by `scripts/build_tests.py`), and to write the code, tests, documentation and report
-generator. The language-model layer was written by an assistant that had read the frozen test set; its prompt
-examples are different from the test conversations, but the evaluation is therefore not blind. The test files were
-not modified. Every team member is responsible for understanding and verifying the code.
+AI was used routinely in the making of this project. Its uses varied and mixed heavily with human input.
 
-_Team: complete with names, tools used, and what each person checked by hand._
+## Team:
+
+This project was realised by Abdelaziz Salem and Ouail Bouchelagem

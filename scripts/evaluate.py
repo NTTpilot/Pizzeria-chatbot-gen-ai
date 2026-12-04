@@ -20,13 +20,15 @@ from pizzabot.rag import DEFAULT_TOP_K, Retriever
 OUT = ROOT / "results"
 
 
+# Writes or exports csv.
 def write_csv(path, header, rows):
-    with open(path, "w", newline="", encoding="utf-8-sig") as fh:  # BOM so Excel shows Arabic
+    with open(path, "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh)
         w.writerow(header)
         w.writerows(rows)
 
 
+# Handles read manual.
 def read_manual():
     path, grades = OUT / "manual_grades.csv", {}
     if path.exists():
@@ -42,6 +44,7 @@ def read_manual():
     return grades
 
 
+# (Re)write the sheet a human fills in, keeping grades already given for unchanged answers.
 def grading_sheet(res, manual):
     """(Re)write the sheet a human fills in, keeping grades already given for unchanged answers."""
     rows = []
@@ -54,6 +57,7 @@ def grading_sheet(res, manual):
               ["mode", "id", "answer_key", "question", "expected", "answer", "auto", "judge", "manual"], rows)
 
 
+# Handles cause of.
 def cause_of(row):
     if row["facts_missing_from_context"] and row["mode"] == "rag":
         return f"retrieval miss: {row['facts_missing_from_context']} not in the retrieved chunks"
@@ -62,12 +66,14 @@ def cause_of(row):
     return "generation or language understanding: the information was in the context (read the answer)"
 
 
+# Handles order cause.
 def order_cause(row):
     codes = sorted({e["code"] for t in row["transcript"] for e in t["errors"]})
     return f"wrong {', '.join(row['differences'])}" + (f"; engine messages: {', '.join(codes)}" if codes else "") + \
         " (compare model_output with the customer message in results.json)"
 
 
+# Handles report.
 def report(res):
     manual = read_manual()
     res["summary"] = {"qa": {m: ev.summarize_questions(r, manual) for m, r in res["qa"].items()}}
@@ -120,6 +126,7 @@ def report(res):
     print(f"\nWritten to {OUT}/ (summary.md, results.json, manual_grades.csv, orders.csv, failures.md)")
 
 
+# Runs the main program entry point.
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", choices=["qa", "orders"])
@@ -151,7 +158,7 @@ def main():
                 res["qa"][mode] = ev.run_questions(llm, retriever, mode, judge)
         if args.only != "qa":
             res["orders"] = ev.run_orders(llm, retriever)
-    except LLMError as e:  # an unreachable model is not a failed test: write nothing
+    except LLMError as e:
         raise SystemExit(f"Evaluation stopped, nothing written: {e}")
     report(res)
 

@@ -9,7 +9,8 @@ ITEM = {m["id"]: m for d in D.values() for m in d["menu"]}
 SUPP = {s["id"]: s for d in D.values() for s in d["supplements"]}
 NAME = {r: D[r]["name"] for r in D}
 
-# ======================= QUESTIONS (15) =======================
+
+# Handles price.
 def price(rid, key, size): return ITEM[f"{rid}_{key}"]["prices"][size]
 margL = {r: price(r, "margherita", "L") for r in D}
 best = min(margL, key=margL.get); assert list(margL.values()).count(margL[best]) == 1
@@ -57,7 +58,8 @@ Q = [
 questions = [dict(id=f"q{i:02d}", lang=l, restaurant=r, question=q, expected_answer=a, must_contain=mc,
                   out_of_corpus=(i == 11)) for i, (l, r, q, a, mc) in enumerate(Q, 1)]
 
-# ======================= ORDERS (15) =======================
+
+# Handles line.
 def line(rid, key, size, qty=1, rm=(), sup=()):
     iid = f"{rid}_{key}"; it = ITEM[iid]
     assert size in it["prices"], (iid, size)
@@ -65,6 +67,7 @@ def line(rid, key, size, qty=1, rm=(), sup=()):
     assert all(f"{rid}_{s}" in SUPP for s in sup) and (not sup or it["category"] == "pizza")
     return dict(item_id=iid, size=size, quantity=qty, removed_ingredients=sorted(rm), supplements=sorted(f"{rid}_{s}" for s in sup))
 
+# Handles pricing.
 def pricing(rid, lines, day):
     R = D[rid]; sub = 0
     for l in lines:
@@ -82,6 +85,7 @@ def pricing(rid, lines, day):
     return dict(pricing=dict(subtotal=sub, discount=disc, delivery_fee=fee, total=sub - disc + fee), free_items=free_items)
 
 O = []
+# Handles order.
 def order(lang, rid, turns, lines, phone, addr_kw, day="samedi", mods=(), refusals=()):
     p = pricing(rid, lines, day)
     O.append(dict(id=f"o{len(O)+1:02d}", lang=lang, restaurant=rid, context=dict(day=day), turns=turns, modifications=list(mods),

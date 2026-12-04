@@ -7,6 +7,7 @@ _ARABIZI = {"nheb", "n7eb", "nhab", "bghit", "wach", "wesh", "wech", "kayen", "k
             "dirli", "zid", "zidli", "bla", "men", "khouya", "saha", "kifach", "chkoun", "ma7ebch", "n7ebch"}
 
 
+# Handles detect language.
 def detect_language(message: str, previous: Optional[str] = None) -> str:
     if re.search(r"[؀-ۿ]{2,}", message or ""):
         arabic = len(re.findall(r"[؀-ۿ]", message))

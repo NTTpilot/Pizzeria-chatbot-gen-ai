@@ -13,11 +13,13 @@ from typing import Dict, List, Optional
 from .errors import OrderError
 
 
+# Provides the internal data dir helper.
 def _data_dir() -> Path:
     env = os.environ.get("PIZZABOT_DATA_DIR")
     return Path(env) if env else Path(__file__).resolve().parents[2] / "data"
 
 
+# Provides the internal load helper.
 @lru_cache(maxsize=None)
 def _load(path: str) -> Dict[str, dict]:
     out: Dict[str, dict] = {}
@@ -29,10 +31,12 @@ def _load(path: str) -> Dict[str, dict]:
     return out
 
 
+# Retrieves or resolves restaurants.
 def load_restaurants() -> Dict[str, dict]:
     return _load(str(_data_dir()))
 
 
+# lowercase, no accents, apostrophes -> spaces, single spaces.
 def normalize(text: str) -> str:
     """lowercase, no accents, apostrophes -> spaces, single spaces."""
     t = unicodedata.normalize("NFKD", text or "")
@@ -41,6 +45,7 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+# Retrieves or resolves restaurant.
 def get_restaurant(rid: Optional[str]) -> dict:
     data = load_restaurants()
     key = (rid or "").strip().lower()
@@ -49,14 +54,17 @@ def get_restaurant(rid: Optional[str]) -> dict:
     return data[key]
 
 
+# Provides the internal menu index helper.
 def _menu_index(rid: str) -> Dict[str, dict]:
     return {m["id"]: m for m in get_restaurant(rid)["menu"]}
 
 
+# Retrieves or resolves menu item.
 def get_menu_item(rid: str, item_id: str) -> Optional[dict]:
     return _menu_index(rid).get(item_id)
 
 
+# Return the menu entry of THIS restaurant or raise ITEM_NOT_ON_MENU. Accepts the full id ('r1_reine') or the short key...
 def require_item(rid: str, item_id: str) -> dict:
     """Return the menu entry of THIS restaurant or raise ITEM_NOT_ON_MENU.
     Accepts the full id ('r1_reine') or the short key ('reine')."""
@@ -80,6 +88,7 @@ def require_item(rid: str, item_id: str) -> dict:
 _SIZE_ALIASES = {"small": "S", "petite": "S", "medium": "M", "moyenne": "M", "large": "L", "grande": "L"}
 
 
+# Canonical size key, or None if not given and the item has several sizes. Single-size items (desserts: 'portion') are...
 def resolve_size(item: dict, size: Optional[str]) -> Optional[str]:
     """Canonical size key, or None if not given and the item has several sizes.
     Single-size items (desserts: 'portion') are filled in automatically."""
@@ -95,10 +104,12 @@ def resolve_size(item: dict, size: Optional[str]) -> Optional[str]:
                      item_id=item["id"], requested=size, valid_sizes=list(prices))
 
 
+# Provides the internal stem helper.
 def _stem(word: str) -> str:
     return re.sub(r"[sx]$", "", word)
 
 
+# Retrieves or resolves ingredient.
 def resolve_ingredient(item: dict, text: str) -> str:
     t = _stem(normalize(text))
     for ing in item["ingredients"]:
@@ -111,6 +122,7 @@ def resolve_ingredient(item: dict, text: str) -> str:
 _SUPP_ALIASES = {"fromage": "extra_fromage", "extra fromage": "extra_fromage"}
 
 
+# Retrieves or resolves supplement.
 def get_supplement(rid: str, supp_id: str) -> dict:
     for s in get_restaurant(rid)["supplements"]:
         if s["id"] == supp_id:
@@ -118,6 +130,7 @@ def get_supplement(rid: str, supp_id: str) -> dict:
     raise OrderError("INVALID_SUPPLEMENT", f"Unknown supplement '{supp_id}'", requested=supp_id)
 
 
+# Retrieves or resolves supplement.
 def resolve_supplement(rid: str, item: dict, text: str) -> str:
     if item["category"] != "pizza":
         raise OrderError("SUPPLEMENT_NOT_ALLOWED", f"Supplements only apply to pizzas, not {item['name']}", item_id=item["id"])
@@ -133,6 +146,7 @@ def resolve_supplement(rid: str, item: dict, text: str) -> str:
 _STOP = {"pizza", "la", "le", "les", "une", "un", "de", "du", "des", "en", "taille", "d", "l"}
 
 
+# Helper for the LLM layer (Step 4): free text -> candidate menu entries, exact name first.
 def find_menu_items(query: str, restaurant: Optional[str] = None) -> List[dict]:
     """Helper for the LLM layer (Step 4): free text -> candidate menu entries, exact name first."""
     q = [w for w in normalize(query).split() if w not in _STOP]

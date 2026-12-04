@@ -25,6 +25,7 @@ class Action(BaseModel):
     phone: Optional[str] = None
     question: Optional[str] = None
 
+    # Provides the internal text helper.
     @field_validator("size", "item", "ingredient", "supplement", "phone", "restaurant", mode="before")
     @classmethod
     def _text(cls, v):
@@ -34,6 +35,7 @@ class Action(BaseModel):
             return None
         return v
 
+    # Provides the internal list helper.
     @field_validator("removed_ingredients", "supplements", mode="before")
     @classmethod
     def _list(cls, v):
@@ -42,6 +44,7 @@ class Action(BaseModel):
         return [v] if isinstance(v, str) else v
 
 
+# -> (actions, rejected). actions is None when the reply is unusable as a whole.
 def parse_actions(obj: Optional[dict]) -> Tuple[Optional[List[Action]], List[str]]:
     """-> (actions, rejected). actions is None when the reply is unusable as a whole."""
     if not isinstance(obj, dict) or not isinstance(obj.get("actions"), list):

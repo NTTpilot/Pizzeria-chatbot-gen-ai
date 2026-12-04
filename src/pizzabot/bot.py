@@ -24,13 +24,14 @@ class TurnResult:
     reply: str
     raw: str = ""
     actions: List[dict] = field(default_factory=list)
-    errors: List[dict] = field(default_factory=list)  # refusals and ignored actions
+    errors: List[dict] = field(default_factory=list)
     answers: List[dict] = field(default_factory=list)
     prompt_tokens: int = 0
     completion_tokens: int = 0
     latency_s: float = 0.0
 
 
+# Handles menu for prompt.
 def menu_for_prompt(rid: Optional[str]) -> str:
     if rid is None:
         names = "; ".join(f"{r} = {d['name']}" for r, d in sorted(load_restaurants().items()))
@@ -44,13 +45,15 @@ def menu_for_prompt(rid: Optional[str]) -> str:
 
 
 class Bot:
+    # Initializes a new Bot instance.
     def __init__(self, llm, retriever=None, restaurant: Optional[str] = None, day: str = "samedi", qa_mode: str = "rag"):
         self.llm, self.retriever, self.qa_mode = llm, retriever, qa_mode
         self.session = OrderSession(restaurant=restaurant, day=day)
         self.language: Optional[str] = None
         self.last_reply = ""
 
-    # ------------------------------------------------------------------ LLM parsing
+
+    # Provides the internal prompt helper.
     def _prompt(self, message: str) -> List[dict]:
         snap = self.session.snapshot()
         basket = [{k: l[k] for k in ("line", "item_id", "size", "quantity", "removed_ingredients", "supplements")}
@@ -60,9 +63,10 @@ class Bot:
                 f"LAST BOT MESSAGE:\n{self.last_reply or '(none)'}\n\nNEW MESSAGE: {message}")
         return [{"role": "system", "content": ORDER_SYSTEM}, {"role": "user", "content": user}]
 
+    # Provides the internal parse helper.
     def _parse(self, message: str, result: TurnResult) -> Optional[List[Action]]:
         messages = self._prompt(message)
-        for _ in range(2):  # one retry if the reply is not usable JSON
+        for _ in range(2):
             r = self.llm.chat(messages, json_mode=True, max_tokens=700)
             result.raw = r.text
             result.prompt_tokens += r.prompt_tokens or 0
@@ -77,7 +81,8 @@ class Bot:
         result.errors.append({"code": "UNPARSEABLE", "detail": result.raw[:300]})
         return None
 
-    # ------------------------------------------------------------------ applying actions
+
+    # Provides the internal item id helper.
     def _item_id(self, text: Optional[str]) -> str:
         rid = self.session.order.restaurant
         if rid is None:
@@ -95,17 +100,19 @@ class Bot:
             not_found.details.update(requested=text, available_at=not_found.details.get("available_at") or elsewhere)
             raise not_found
 
+    # Provides the internal add helper.
     def _add(self, a: Action, fail) -> None:
         item_id = self._item_id(a.item)
         rid = self.session.order.restaurant
         item = require_item(rid, item_id)
 
+        # Handles keep.
         def keep(values, resolve):
             ok = []
             for v in values:
                 try:
                     ok.append(resolve(v))
-                except OrderError as e:  # refuse the bad option, keep the dish
+                except OrderError as e:
                     fail(e)
             return ok
 
@@ -113,6 +120,7 @@ class Bot:
         supps = keep(a.supplements, lambda v: resolve_supplement(rid, item, v))
         self.session.add_item(item_id, size=a.size, quantity=a.quantity, removed_ingredients=removed, supplements=supps)
 
+    # Line numbers refer to the basket the model saw, even if earlier actions shifted it.
     def _target(self, a: Action, before: list) -> dict:
         """Line numbers refer to the basket the model saw, even if earlier actions shifted it."""
         items = self.session.order.items
@@ -125,6 +133,7 @@ class Bot:
             return {"line": a.line}
         return {"item_id": self._item_id(a.item)} if a.item else {}
 
+    # Provides the internal apply helper.
     def _apply(self, a: Action, message: str, before: list, fail) -> None:
         s = self.session
         if a.type == "set_restaurant":
@@ -150,7 +159,8 @@ class Bot:
                 raise OrderError("INVALID_PHONE", "The number was not written by the customer", requested=a.phone)
             s.set_phone(a.phone)
 
-    # ------------------------------------------------------------------ one turn
+
+    # Handles handle.
     def handle(self, message: str) -> TurnResult:
         result = TurnResult(reply="")
         self.language = detect_language(message, self.language)
@@ -164,10 +174,11 @@ class Bot:
         before = list(self.session.order.items)
         revision = self.session.revision
 
+        # Handles fail.
         def fail(e: OrderError) -> None:
             result.errors.append({"code": e.code, "detail": e.message, **{k: v for k, v in e.details.items() if k != "missing"}})
             if e.code in ("ADDRESS_NOT_IN_MESSAGE", "ORDER_NOT_READY", "NOT_RECAPPED"):
-                return  # the next-step text below already covers these
+                return
             if e.code == "ORDER_CONFIRMED":
                 line = t["locked"]
             elif e.code == "NO_RESTAURANT":
@@ -177,7 +188,7 @@ class Bot:
             if line not in said:
                 said.append(line)
 
-        # restaurant first, confirmation last, whatever order the model used
+
         rank = {"set_restaurant": 0, "confirm": 2}
         for a in sorted(actions, key=lambda x: rank.get(x.type, 1)):
             if a.type in ("question", "confirm", "reject", "none"):
@@ -204,7 +215,7 @@ class Bot:
             else:
                 try:
                     already = self.session.status == OrderStatus.CONFIRMED
-                    ticket = self.session.confirm()  # refuses if the current summary was not shown
+                    ticket = self.session.confirm()
                     minutes = get_restaurant(ticket.restaurant)["delivery"]["estimated_minutes"]
                     said.append(t["locked"] if already else ticket_text(lang, ticket) + "\n" + t["confirmed"].format(minutes=minutes))
                 except OrderError as e:

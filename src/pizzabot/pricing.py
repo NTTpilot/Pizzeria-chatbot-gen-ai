@@ -25,6 +25,7 @@ R1_FREE_DRINK = ("r1_soda", "33cl")
 R3_FREE_DELIVERY_DAY = "jeudi"
 
 
+# Checks day.
 def check_day(day: str) -> str:
     d = normalize(day)
     if d not in DAYS:
@@ -32,10 +33,12 @@ def check_day(day: str) -> str:
     return d
 
 
+# Handles line is complete.
 def line_is_complete(line: OrderItem) -> bool:
     return line.size is not None and line.quantity is not None
 
 
+# Handles line unit price.
 def line_unit_price(rid: str, line: OrderItem) -> int:
     if line.size is None:
         raise OrderError("INCOMPLETE_ORDER", f"Size missing for {line.item_id}")
@@ -46,6 +49,7 @@ def line_unit_price(rid: str, line: OrderItem) -> int:
     return price
 
 
+# Creates or computes pricing.
 def compute_pricing(order: Order, day: str) -> PricingResult:
     day = check_day(day)
     if order.restaurant is None:

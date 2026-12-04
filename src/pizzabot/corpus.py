@@ -19,10 +19,12 @@ class Chunk:
     text: str
 
 
+# Provides the internal prices helper.
 def _prices(prices: dict) -> str:
     return ", ".join(f"{size} {p} DA" for size, p in prices.items())
 
 
+# Creates or computes chunks.
 def build_chunks() -> List[Chunk]:
     out: List[Chunk] = []
     for rid, r in sorted(load_restaurants().items()):
